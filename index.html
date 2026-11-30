@@ -744,6 +744,63 @@
       font-size: .66rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: rgba(255, 255, 255, .75);
     }
     .formato-video .em-breve svg { width: 34px; height: 34px; margin-inline: auto; color: var(--neon); }
+    /* ---------- Formatos com a cara da capa: títulos em letreiro de neon e botões roxos ---------- */
+    /* aba escolhida em roxo */
+    .formato-aba[aria-pressed="true"] {
+      background: var(--neon); color: var(--escuro); border-color: var(--neon);
+      box-shadow: 0 0 0 2px rgba(224, 123, 245, .35), 0 0 22px rgba(224, 123, 245, .6);
+    }
+    /* nome do formato dentro de uma placa de neon, igual ao "Sobre mim" e ao "UGC" da capa */
+    .formato-texto h3 {
+      align-self: flex-start; display: inline-block;
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem); letter-spacing: .08em;
+      padding: .34em .6em .3em .7em; border: 3px solid #ffc4f2; border-radius: 12px;
+      background: #17141c; color: #fff2fc;
+      text-shadow: 0 0 4px #fff, 0 0 10px #f7a6f0, 0 0 22px #e07bf5, 0 0 40px #e07bf5;
+      box-shadow: 0 0 6px #ffd6f5, 0 0 16px rgba(224, 123, 245, .85), 0 0 34px rgba(224, 123, 245, .45), inset 0 0 14px rgba(224, 123, 245, .55);
+      animation: letreiro 5s infinite;
+    }
+    /* "Onde encaixa" e "Ideal para" em etiquetas escuras com texto roxo neon */
+    .formato-texto dt {
+      display: inline-block; padding: 5px 11px 4px; border-radius: 999px;
+      background: #17141c; color: #f2a8ff; letter-spacing: .18em;
+      box-shadow: 0 0 10px rgba(224, 123, 245, .35);
+    }
+    .formato-texto dd { margin-top: 8px; color: #1d2416; font-weight: 500; }
+    /* botões roxos */
+    .formato-nav button { border: 2px solid var(--neon); }
+    .formato-nav .anterior { background: #17141c; color: #f2a8ff; border-color: #17141c; }
+    .formato-nav .proximo { background: var(--neon); color: var(--escuro); }
+    .formato-nav button:hover { box-shadow: 0 0 0 3px rgba(23, 20, 28, .25), 0 0 22px rgba(224, 123, 245, .75); }
+    .formato-nav .anterior:hover { color: #fff; }
+    .formato-nav .proximo:hover { background: #ea9cf9; }
+    /* ícone e vídeo flutuam devagar; o vídeo tem borda roxa com brilho que respira */
+    .formato-icone { animation: formato-boia 4s ease-in-out infinite; }
+    .formato-painel .formato-video {
+      border: 3px solid var(--neon);
+      box-shadow: 0 0 0 1px rgba(224, 123, 245, .35), 0 0 22px rgba(224, 123, 245, .5), 0 24px 40px -14px rgba(23, 20, 28, .5);
+      animation: formato-flutua 5s ease-in-out infinite, formato-brilho 3s ease-in-out infinite;
+    }
+    .formato-painel .formato-video.trocando { animation: formato-entra .45s ease .05s both, formato-flutua 5s ease-in-out .5s infinite, formato-brilho 3s ease-in-out infinite; }
+    .formato-painel a.formato-video:hover { border-color: var(--neon); box-shadow: 0 0 0 2px var(--neon), 0 0 34px rgba(224, 123, 245, .9); }
+    .formato-painel a.formato-video:hover .play { background: var(--neon); border-color: var(--neon); }
+    @keyframes formato-boia { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -4px; rotate: -4deg; } }
+    @keyframes formato-flutua { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+    @keyframes formato-brilho {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(224, 123, 245, .35), 0 0 18px rgba(224, 123, 245, .45), 0 24px 40px -14px rgba(23, 20, 28, .5); }
+      50% { box-shadow: 0 0 0 1px rgba(224, 123, 245, .5), 0 0 34px rgba(224, 123, 245, .8), 0 24px 40px -14px rgba(23, 20, 28, .5); }
+    }
+    /* ao trocar de formato: a placa "acende" piscando e as informações entram uma de cada vez */
+    .formato-texto.trocando h3 { animation: formato-acende .9s ease both, letreiro 5s .9s infinite; }
+    .formato-texto.trocando > p { animation: formato-sobe .5s ease .15s both; }
+    .formato-texto.trocando dl { animation: formato-sobe .5s ease .28s both; }
+    .formato-texto.trocando .formato-nav { animation: formato-sobe .5s ease .4s both; }
+    @keyframes formato-acende {
+      0% { opacity: .15; filter: saturate(0); }
+      15% { opacity: 1; filter: none; } 22% { opacity: .3; } 32% { opacity: 1; } 40% { opacity: .5; } 55%, 100% { opacity: 1; filter: none; }
+    }
+    @keyframes formato-sobe { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
     @media (max-width: 700px) {
       .formato-painel { grid-template-columns: 1fr; }
       .formato-painel .formato-video { width: min(220px, 70%); margin-inline: auto; order: -1; }
