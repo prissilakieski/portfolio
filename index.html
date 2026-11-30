@@ -543,8 +543,66 @@
 
     /* ==========================================================
        3. CONTEÚDOS DE DESTAQUE
+       Três vídeos em leque, como celulares abertos na mão. Borda e play roxos.
+       Flutuam devagar; ao passar o mouse o card endireita, sobe e vem para frente.
        ========================================================== */
-    .destaques-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 36px); max-width: 900px; margin-inline: auto; }
+    #destaques .cabecalho-secao { text-align: center; }
+    #destaques .cabecalho-secao .sub-secao { margin-inline: auto; }
+    .leque {
+      --card: clamp(118px, 15vw, 196px);
+      display: flex; justify-content: center; align-items: center;
+      padding: clamp(18px, 3vw, 34px) 0 clamp(30px, 4vw, 52px);
+    }
+    .leque-card {
+      position: relative; display: block; flex-shrink: 0; width: var(--card); aspect-ratio: 9 / 16;
+      margin-inline: calc(var(--card) * -0.09);
+      border: 3px solid var(--neon); border-radius: 22px; overflow: hidden; background: var(--escuro);
+      box-shadow: 0 0 0 1px rgba(224, 123, 245, .35), 0 0 22px rgba(224, 123, 245, .42), 0 20px 40px -8px rgba(23, 20, 28, .38);
+      rotate: var(--r, 0deg); translate: var(--x, 0) var(--y, 0); scale: var(--s, 1);
+      transition: rotate .55s cubic-bezier(.34, 1.56, .5, 1), translate .55s cubic-bezier(.34, 1.56, .5, 1), scale .55s cubic-bezier(.34, 1.56, .5, 1), box-shadow .4s ease, filter .4s ease;
+      animation: leque-flutua 5.5s ease-in-out infinite; animation-delay: var(--atraso, 0s);
+    }
+    .leque-card:nth-child(1) { --r: -10deg; --y: 22px; --atraso: -1.2s; z-index: 1; }
+    .leque-card:nth-child(2) { --s: 1.1; --y: -4px; --atraso: -2.8s; z-index: 2; }
+    .leque-card:nth-child(3) { --r: 10deg; --y: 22px; --atraso: -.4s; z-index: 1; }
+    @keyframes leque-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .leque-card .midia { position: absolute; inset: 0; transition: transform .7s ease; }
+    /* sombra suave embaixo para o play aparecer em qualquer capa */
+    .leque-card::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(0deg, rgba(23, 20, 28, .45) 0%, transparent 40%), radial-gradient(circle at 50% 50%, rgba(23, 20, 28, .18), transparent 45%);
+    }
+    .leque-play {
+      position: absolute; left: 50%; top: 50%; z-index: 2;
+      width: clamp(40px, 4vw, 54px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+      background: var(--neon); border: 2px solid rgba(255, 255, 255, .9);
+      display: grid; place-items: center;
+      box-shadow: 0 0 0 0 rgba(224, 123, 245, .6), 0 0 18px rgba(224, 123, 245, .75);
+      transition: scale .35s ease, box-shadow .35s ease;
+    }
+    .leque-play svg { width: 42%; height: 42%; margin-left: 8%; fill: var(--escuro); }
+    /* mouse em cima: o card endireita, sobe e fica na frente; os outros abrem espaço */
+    .leque-card:hover, .leque-card:focus-visible {
+      --r: 0deg; --y: -16px; --s: 1.16; z-index: 5; animation-play-state: paused;
+      box-shadow: 0 0 0 2px var(--neon), 0 0 34px rgba(224, 123, 245, .85), 0 30px 50px -10px rgba(23, 20, 28, .45);
+    }
+    .leque-card:hover .midia, .leque-card:focus-visible .midia { transform: scale(1.06); }
+    .leque-card:hover .leque-play, .leque-card:focus-visible .leque-play { scale: 1.15; animation: leque-pulso 1.4s ease-out infinite; }
+    @keyframes leque-pulso {
+      0% { box-shadow: 0 0 0 0 rgba(224, 123, 245, .7), 0 0 18px rgba(224, 123, 245, .75); }
+      100% { box-shadow: 0 0 0 18px rgba(224, 123, 245, 0), 0 0 18px rgba(224, 123, 245, .75); }
+    }
+    .leque:has(.leque-card:hover) .leque-card:not(:hover) { filter: brightness(.8) saturate(.9); }
+    .leque:has(.leque-card:nth-child(2):hover) .leque-card:nth-child(1),
+    .leque:has(.leque-card:nth-child(3):hover) .leque-card:nth-child(1) { --x: -18px; --r: -14deg; }
+    .leque:has(.leque-card:nth-child(2):hover) .leque-card:nth-child(3),
+    .leque:has(.leque-card:nth-child(1):hover) .leque-card:nth-child(3) { --x: 18px; --r: 14deg; }
+    .leque:has(.leque-card:nth-child(1):hover) .leque-card:nth-child(2) { --x: 14px; }
+    .leque:has(.leque-card:nth-child(3):hover) .leque-card:nth-child(2) { --x: -14px; }
+    .leque-card:focus-visible { outline: 3px solid var(--neon); outline-offset: 4px; }
+    /* clique: o card dá um "pulo" para frente antes do vídeo abrir em destaque */
+    .leque-card.abrindo { --r: 0deg; --y: -24px; --s: 1.3; z-index: 6; animation: none; transition-duration: .3s; }
+
     .destaque {
       display: block; text-decoration: none; color: inherit;
       background: var(--superficie); overflow: hidden; position: relative; border: 1px solid var(--borda);
@@ -825,6 +883,9 @@
       box-shadow: 0 30px 80px rgba(0,0,0,.6);
     }
     .janela-video::backdrop { background: rgba(246, 243, 241, .85); backdrop-filter: blur(6px); }
+    /* o vídeo entra crescendo, como se viesse para frente */
+    .janela-video[open] { animation: janela-entra .45s cubic-bezier(.2, .9, .3, 1.15); }
+    @keyframes janela-entra { from { opacity: 0; transform: scale(.82) translateY(18px); } to { opacity: 1; transform: none; } }
     .janela-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
     .janela-topo h2 { font-family: var(--titulo); font-weight: 500; font-size: 1.45rem; max-width: 22ch; }
     .fechar-video {
@@ -1047,7 +1108,6 @@
       }
       .sobre-grade { grid-template-columns: 1fr; }
       .sobre-foto { width: min(250px, 72%); margin-inline: auto; }
-      .destaques-grade { grid-template-columns: 1fr; max-width: 380px; margin-inline: auto; }
     }
 
     @media (max-width: 600px) {
@@ -1227,7 +1287,7 @@
     <section class="secao" id="destaques" aria-labelledby="titulo-destaques">
       <div class="container">
         <div class="cabecalho-secao revelar" id="destaquesCabecalho"></div>
-        <div class="destaques-grade" id="destaquesGrade"></div>
+        <div class="leque revelar" id="destaquesGrade" role="list"></div>
       </div>
     </section>
 
@@ -1400,9 +1460,9 @@
       // "link": coloque aqui o link do vídeo (Instagram, TikTok, YouTube ou Google Drive)
       // "imagem": coloque aqui a capa vertical do vídeo (formato 9:16)
       destaques: {
-        kicker: "Em alta",
-        titulo: "Conteúdos de destaque",
-        texto: "Ganchos fortes, criatividade e muita verdade. Clique para assistir.",
+        kicker: "Destaques",
+        titulo: "Alta performance",
+        texto: "Clique em um vídeo para assistir.",
         itens: [
           {
             // Vídeos reais. Quando tiver os números (views, salvamentos, vendas), troque "numero" e "rotulo".
@@ -1804,29 +1864,16 @@
     /* ---------- 3. Destaques ---------- */
     const dt = CONFIG.destaques;
     $("#destaquesCabecalho").innerHTML = cabecalho(dt, "titulo-destaques");
-    $("#destaquesGrade").innerHTML = dt.itens.map((d, i) => {
+    // Leque com os 3 vídeos: só a capa e o play (sem textos). O título e a marca entram no nome acessível e na janela do vídeo.
+    $("#destaquesGrade").innerHTML = dt.itens.slice(0, 3).map((d) => {
       // Se o link for do YouTube, o vídeo toca dentro do site; senão, abre em nova aba
       const id = idYoutube(d.link);
       const capa = id && !d.imagem ? { ...d, imagem: `https://i.ytimg.com/vi/${id}/oardefault.jpg`, reserva: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` } : d;
+      const nome = d.marca ? `${d.marca}: ${d.titulo}` : d.titulo;
       const abrir = id
-        ? `href="https://www.youtube.com/watch?v=${id}" data-video="${id}" data-titulo="${esc(d.titulo)}" aria-label="Assistir: ${esc(d.titulo)}. ${esc(d.numero)} ${esc(d.rotulo)}."`
-        : `href="${esc(d.link)}" target="_blank" rel="noopener" aria-label="Assistir: ${esc(d.titulo)}. ${esc(d.numero)} ${esc(d.rotulo)}. Abre em nova aba."`;
-      return `
-      <a class="destaque revelar" ${abrir} style="transition-delay:${i * 0.12}s">
-        <div class="destaque-capa">
-          ${midia(capa)}
-          <span class="ranking" aria-hidden="true">${i + 1}</span>
-          <span class="tag-alta" aria-hidden="true">Top ${i + 1}</span>
-          <span class="play" aria-hidden="true">${icones.play}</span>
-          ${d.marca ? `<span class="destaque-marca">${esc(d.marca)}</span>` : ""}
-        </div>
-        <div class="destaque-info">
-          <p class="destaque-numero">${esc(d.numero)}</p>
-          <span class="destaque-rotulo">${esc(d.rotulo)}</span>
-          <h3 class="destaque-titulo">${esc(d.titulo)}</h3>
-          ${d.insights ? `<ul class="destaque-insights">${d.insights.slice(0, 2).map((x) => `<li>${icones.check}<span>${esc(x)}</span></li>`).join("")}</ul>` : ""}
-        </div>
-      </a>`;
+        ? `href="https://www.youtube.com/watch?v=${id}" data-video="${id}" data-titulo="${esc(nome)}" aria-label="Assistir: ${esc(nome)}"`
+        : `href="${esc(d.link)}" target="_blank" rel="noopener" aria-label="Assistir: ${esc(nome)}. Abre em nova aba."`;
+      return `<a class="leque-card" role="listitem" ${abrir}>${midia(capa)}<span class="leque-play" aria-hidden="true">${icones.play}</span></a>`;
     }).join("");
 
     /* ---------- 3b. Formatos validados ---------- */
@@ -2026,6 +2073,13 @@
       const cardVideo = e.target.closest("[data-video]");
       if (cardVideo) {
         e.preventDefault();
+        // Cards do leque: dão um "pulo" para frente e o vídeo abre logo em seguida
+        if (cardVideo.classList.contains("leque-card") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          cardVideo.classList.add("abrindo");
+          setTimeout(() => abrirVideo(cardVideo.dataset.video, cardVideo.dataset.titulo), 260);
+          janela.addEventListener("close", () => cardVideo.classList.remove("abrindo"), { once: true });
+          return;
+        }
         abrirVideo(cardVideo.dataset.video, cardVideo.dataset.titulo);
         return;
       }
