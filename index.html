@@ -687,11 +687,11 @@
     /* painel: texto do formato na esquerda, vídeo de exemplo na direita */
     .formato-painel {
       display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center;
-      background: #eefad6; border: 1px solid #cdee8f; border-radius: 28px;   /* verde limão claro */
+      background: var(--verde-neon); border: 1px solid #a8d84a; border-radius: 28px;   /* verde limão forte, a cor das luzes do site */
       padding: clamp(24px, 3.4vw, 48px) clamp(24px, 4.4vw, 64px);
-      box-shadow: 0 18px 50px -24px rgba(122, 170, 40, .45);
+      box-shadow: 0 0 34px rgba(198, 243, 107, .55), 0 22px 50px -22px rgba(90, 140, 20, .55);
       /* cores de texto mais escuras para ler bem no verde */
-      --texto-suave: #3e4636; --salvia: #3a5c10; --borda: rgba(58, 92, 16, .22); --neon-texto: #7d1a99;
+      --texto-suave: #2c3324; --salvia: #2f4d0a; --borda: rgba(30, 50, 8, .28); --neon-texto: #6a1585;
     }
     .formato-painel .formato-video { width: clamp(190px, 19vw, 250px); justify-self: center; }
     .formato-texto { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
