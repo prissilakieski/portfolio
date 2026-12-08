@@ -572,11 +572,21 @@
       rotate: var(--r, 0deg); translate: var(--x, 0) var(--y, 0); scale: var(--s, 1);
       transition: rotate .55s cubic-bezier(.34, 1.56, .5, 1), translate .55s cubic-bezier(.34, 1.56, .5, 1), scale .55s cubic-bezier(.34, 1.56, .5, 1), box-shadow .4s ease, filter .4s ease;
       animation: leque-flutua 5.5s ease-in-out infinite; animation-delay: var(--atraso, 0s);
+      transform-origin: 50% 100%;   /* o quique "amassa" a partir da base, como um salto de verdade */
     }
     .leque-card:nth-child(1) { --r: -10deg; --y: 22px; --atraso: -1.2s; z-index: 1; }
     .leque-card:nth-child(2) { --s: 1.1; --y: -4px; --atraso: -2.8s; z-index: 2; }
     .leque-card:nth-child(3) { --r: 10deg; --y: 22px; --atraso: -.4s; z-index: 1; }
-    @keyframes leque-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes leque-flutua { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-9px) rotate(.8deg); } }
+    @keyframes leque-salta {
+      0% { transform: translateY(0) scale(1, 1); }
+      22% { transform: translateY(-26px) scale(.96, 1.05); }
+      45% { transform: translateY(0) scale(1.05, .95); }
+      62% { transform: translateY(-10px) scale(.99, 1.02); }
+      78% { transform: translateY(0) scale(1.02, .98); }
+      90% { transform: translateY(-3px) scale(1, 1); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
     .leque-card .midia { position: absolute; inset: 0; transition: transform .7s ease; }
     /* sombra suave embaixo para o play aparecer em qualquer capa */
     .leque-card::after {
@@ -594,7 +604,8 @@
     .leque-play svg { width: 42%; height: 42%; margin-left: 8%; fill: var(--escuro); }
     /* mouse em cima: o card endireita, sobe e fica na frente; os outros abrem espaço */
     .leque-card:hover, .leque-card:focus-visible {
-      --r: 0deg; --y: -16px; --s: 1.16; z-index: 5; animation-play-state: paused;
+      --r: 0deg; --y: -16px; --s: 1.16; z-index: 5;
+      animation: leque-salta .8s cubic-bezier(.28, .84, .42, 1) both;   /* salta e quica ao receber o mouse */
       box-shadow: 0 0 0 2px var(--neon), 0 0 34px rgba(224, 123, 245, .85), 0 30px 50px -10px rgba(23, 20, 28, .45);
     }
     .leque-card:hover .midia, .leque-card:focus-visible .midia { transform: scale(1.06); }
@@ -1566,19 +1577,11 @@
             alt: "Prissila falando para a câmera, de blusa branca e colar de corações"
           },
           {
-            marca: "Canva",
-            numero: "23s",
-            rotulo: "de roteiro afiado",
-            titulo: "Gancho que para o scroll",
-            contexto: "Fala rápida, legenda animada e cursor na tela: criatividade que vira clique.",
-            insights: [
-              "Gancho forte já na primeira palavra",
-              "Elementos gráficos que guiam o olhar",
-              "Ritmo rápido, sem nenhum segundo perdido"
-            ],
-            link: "https://youtube.com/shorts/oaO8hBIlPi0",
-            imagem: "",
-            alt: "Prissila falando para a câmera com a legenda agora e um cursor animado apontando"
+            marca: "",
+            titulo: "Hidratação corporal",
+            link: "https://youtube.com/shorts/nAUyAAuLPiM",
+            imagem: "fotos/capa-destaque-hidratacao.jpg",       // quadro da colagem do vídeo (céu, regata e planeta)
+            alt: "Colagem com céu azul, regata branca e o planeta Terra, com a frase É sempre"
           },
           {
             marca: "SOUU Beauty",
@@ -1731,6 +1734,7 @@
           { titulo: "Perfume para a casa", categoria: "Casa e decor", formato: "Vídeo UGC falado", descricao: "Decorando a mesa com flores e mostrando como deixar a casa perfumada e acolhedora.", video: "https://youtube.com/shorts/hPk7euFc0fA", imagem: "", alt: "Prissila arrumando um vaso de rosas brancas ao lado de um perfume de ambientes" },
           { titulo: "Panela do fogão à mesa", categoria: "Casa e decor", formato: "Vídeo UGC falado", descricao: "Versão com trilha e legenda mostrando a panela bonita o bastante para ir direto do fogão para a mesa.", video: "https://youtube.com/shorts/CzgTYoJ6-JU", imagem: "", alt: "Prissila na cozinha segurando uma panela bege com a legenda ele vai direto pra mesa" },
           // Tech, apps e lançamentos > Apps e lançamentos
+          { titulo: "Canva: gancho que para o scroll", categoria: "Tech, apps e lançamentos", subcategoria: "Apps e lançamentos", formato: "Vídeo UGC falado", descricao: "Fala rápida, legenda animada e cursor na tela apresentando o Canva: criatividade que vira clique.", video: "https://youtube.com/shorts/oaO8hBIlPi0", imagem: "", alt: "Prissila falando para a câmera com a legenda agora e um cursor animado apontando" },
           { titulo: "Lançamento de app", categoria: "Tech, apps e lançamentos", subcategoria: "Apps e lançamentos", formato: "Vídeo UGC falado", descricao: "Conversa direta com a câmera apresentando a novidade, com legenda e chamada para fechar negócio.", video: "https://studio.youtube.com/video/xdVyrysYcyc/edit", imagem: "", alt: "Prissila falando para a câmera com a legenda Fechar o negócio" },
           { titulo: "Cartão para empreendedoras", categoria: "Tech, apps e lançamentos", subcategoria: "Apps e lançamentos", formato: "Vídeo UGC falado", descricao: "Apresentação do cartão empresarial pelo app, explicando como separar as despesas da empresa.", video: "https://youtube.com/shorts/uHQTs8ifYSY", imagem: "", alt: "Prissila na frente da tela de um app de banco com um cartão roxo" },
           { titulo: "IA de busca", categoria: "Tech, apps e lançamentos", subcategoria: "Apps e lançamentos", formato: "Vídeo UGC falado", descricao: "Explicação simples e animada de uma ferramenta de inteligência artificial, com legenda e linguagem do dia a dia.", video: "https://youtube.com/shorts/T-21oElYnqk", imagem: "", alt: "Prissila de cabelo ruivo falando para a câmera com a legenda ela é uma IA de busca" },
