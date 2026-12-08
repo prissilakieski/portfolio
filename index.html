@@ -446,12 +446,6 @@
        Direita: foto recortada em pedaços com post-its de vidro fosco por cima das bordas. */
     .editorial { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: clamp(28px, 5vw, 80px); align-items: center; max-width: 1140px; margin-inline: auto; }
     .editorial-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
-    /* linha de "capa de revista": edição e seção, com fio fino */
-    .editorial-masthead {
-      display: flex; align-items: center; gap: 14px; width: 100%;
-      font-size: .64rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--texto-suave);
-    }
-    .editorial-masthead i { flex: 1; height: 1px; background: currentColor; opacity: .35; }
     .editorial-texto .letreiro-sobre { font-size: clamp(1.6rem, 3vw, 2.3rem); }
     /* manchete: Anton grande + palavra em letra cursiva roxa, mistura típica de revista */
     .editorial-manchete {
@@ -463,12 +457,6 @@
       font-size: 1.12em; line-height: .9; color: #a23bbf; text-shadow: 0 0 18px rgba(224, 123, 245, .35);
     }
     .editorial-lead { max-width: 40ch; font-size: clamp(1rem, 1.2vw, 1.1rem); line-height: 1.65; color: var(--texto); }
-    .editorial-assinatura {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding-top: 16px; border-top: 1px solid rgba(31, 36, 25, .18); width: 100%;
-      font-size: .66rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--texto-suave);
-    }
-    .editorial-assinatura b { color: var(--texto); }
-    .editorial-assinatura span[aria-hidden] { width: 5px; height: 5px; border-radius: 50%; background: #a23bbf; }
 
     /* palco da foto: o mosaico fica no meio e os post-its de vidro se espalham pelas bordas */
     .editorial-palco { position: relative; width: min(620px, 100%); justify-self: center; padding: 26px 0; }
@@ -500,25 +488,30 @@
     .postit:nth-child(4) { top: 42%; right: -3%; }
     .postit:nth-child(5) { bottom: 4%; left: 2%; }
     .postit:nth-child(6) { bottom: 0; right: 3%; }
+    /* vidro no estilo dos botões do iPhone: bem translúcido, muito desfoque, cantos bem arredondados,
+       borda de luz fininha e brilho suave no topo */
     .folha {
-      position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 14px 16px;
-      border-radius: 14px; overflow: hidden;
-      background: linear-gradient(150deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .28)), var(--tinta, transparent);
-      -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
-      border: 1px solid rgba(255, 255, 255, .75);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(0, 0, 0, .08), 0 18px 34px -14px rgba(40, 20, 50, .4);
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px 16px;
+      border-radius: 26px; overflow: hidden; isolation: isolate;
+      background: linear-gradient(rgba(255, 255, 255, .22), rgba(255, 255, 255, .14)), var(--tinta, transparent);
+      -webkit-backdrop-filter: blur(22px) saturate(1.9) brightness(1.06); backdrop-filter: blur(22px) saturate(1.9) brightness(1.06);
+      border: 1px solid rgba(255, 255, 255, .5);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, .95),
+        inset 0 -1px 1px rgba(255, 255, 255, .35),
+        inset 0 0 18px rgba(255, 255, 255, .18),
+        0 10px 30px -8px rgba(40, 20, 50, .28);
       color: #1d1822;
     }
-    /* reflexo de luz no vidro */
+    /* brilho de vidro: luz no topo que some até o meio */
     .folha::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(115deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 38%);
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, .12) 42%, rgba(255, 255, 255, 0) 60%);
     }
-    .postit.pink { --tinta: rgba(255, 168, 228, .22); }
-    .postit.lilas { --tinta: rgba(212, 170, 255, .26); }
-    .postit.verde { --tinta: rgba(198, 243, 107, .3); }
-    .folha small { position: relative; font-family: var(--titulo); font-size: .8rem; letter-spacing: .12em; color: #a23bbf; }
-    .folha span { position: relative; font-family: var(--corpo); font-weight: 700; font-size: clamp(.84rem, 1vw, .95rem); line-height: 1.28; }
+    .postit.pink { --tinta: rgba(255, 168, 228, .1); }
+    .postit.lilas { --tinta: rgba(212, 170, 255, .12); }
+    .postit.verde { --tinta: rgba(198, 243, 107, .14); }
+    .folha span { position: relative; font-family: var(--corpo); font-weight: 600; font-size: clamp(.86rem, 1vw, .98rem); line-height: 1.3; letter-spacing: -.005em; }
     .postit:hover { scale: 1.07; rotate: 0deg; z-index: 3; animation-play-state: paused; }
     @keyframes vidro-flutua { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 
@@ -1535,7 +1528,6 @@
       // EDITE AQUI: seção Sobre mim
       sobre: {
         titulo: ["Sobre", "mim"],                       // texto do letreiro de neon
-        edicao: "Edição 2026",                           // linha de "capa de revista" no topo
         manchete: ["Vídeo real,", "que vende."],         // primeira parte em letra grande, segunda em letra cursiva roxa
         texto: "Crio vídeos UGC com olhar de revista e cabeça de vendas. Roteiro, luz e edição pensados para parar o scroll, valorizar o seu produto e transformar atenção em desejo de compra.",
         // Post-its com as suas habilidades (curtos, para ler rápido). "cor": "pink", "lilas" ou "verde"
@@ -1701,7 +1693,7 @@
           // Beleza > Skincare
           { titulo: "Hidratação corporal", categoria: "Beleza", subcategoria: "Skincare", formato: "Vídeo UGC falado", descricao: "Creme para o corpo apresentado com naturalidade, mostrando a embalagem e por que entrou na rotina.", video: "https://youtube.com/shorts/nAUyAAuLPiM", imagem: "", alt: "Prissila segurando um creme corporal roxo perto do rosto" },
           { titulo: "Hidratação facial", categoria: "Beleza", subcategoria: "Skincare", formato: "Vídeo UGC", descricao: "Pele hidratada e com viço, mostrando o resultado do cuidado diário de perto.", video: "https://studio.youtube.com/video/NlWBiOitbHQ/edit", imagem: "", alt: "Prissila sorrindo com a pele hidratada e o texto Hidratação na tela" },
-          { titulo: "Cleansing oil", categoria: "Beleza", subcategoria: "Skincare", formato: "Vídeo UGC", descricao: "Demonstração do óleo de limpeza tirando a maquiagem, com o resultado no algodão e o produto de perto.", video: "https://youtube.com/shorts/rux03M3MYF4", imagem: "", alt: "Prissila passando algodão no rosto para tirar a maquiagem" },
+          { titulo: "Demaquilante hidratante", categoria: "Beleza", subcategoria: "Skincare", formato: "Vídeo UGC", descricao: "Demonstração do demaquilante hidratante tirando a maquiagem, com o resultado no algodão e o produto de perto.", video: "https://youtube.com/shorts/rux03M3MYF4", imagem: "", alt: "Prissila passando algodão no rosto para tirar a maquiagem" },
           { titulo: "Resenha de skincare", categoria: "Beleza", subcategoria: "Skincare", formato: "Vídeo UGC falado", descricao: "Conversa direta com a câmera explicando o produto e por que ele é fácil de usar.", video: "https://studio.youtube.com/video/PtehG-xT9Kg/edit", imagem: "https://i.ytimg.com/vi/PtehG-xT9Kg/maxres3.jpg", alt: "Prissila mostrando o frasco do sérum Eucerin Oil Control para a câmera" },
           { titulo: "Protetor solar", categoria: "Beleza", subcategoria: "Skincare", formato: "Vídeo UGC falado", descricao: "Protetor solar gravado ao ar livre, mostrando a textura fácil de espalhar e o produto perto do rosto.", video: "https://youtube.com/shorts/TbQnYUGwPhY", imagem: "fotos/capa-protetor-solar.jpg", alt: "Prissila ao ar livre com o tubo de protetor solar perto do rosto" },
           { titulo: "Spray pós-procedimento", categoria: "Beleza", subcategoria: "Skincare", formato: "Vídeo UGC falado", descricao: "Apresentação do HOCL Spray, explicando o cuidado pós-procedimento estético de um jeito simples e confiável.", video: "https://youtube.com/shorts/_sYfLoATw6M", imagem: "", alt: "Prissila sorrindo e mostrando o frasco do HOCL Spray pós-procedimento" },
@@ -1918,11 +1910,9 @@
     /* ---------- 2. Sobre (estilo revista) ---------- */
     const sb = CONFIG.sobre;
     $("#sobreTexto").innerHTML = `
-      <p class="editorial-masthead"><span>${esc(sb.edicao)}</span><i aria-hidden="true"></i><span>Perfil</span></p>
       <h2 id="titulo-sobre" class="letreiro-sobre">${esc(sb.titulo[0])} ${esc(sb.titulo[1])}</h2>
       <p class="editorial-manchete">${esc(sb.manchete[0])}<span class="cursiva">${esc(sb.manchete[1])}</span></p>
-      <p class="editorial-lead">${esc(sb.texto)}</p>
-      <p class="editorial-assinatura"><b>${esc(CONFIG.perfil.nome)}</b><span aria-hidden="true"></span>${esc(CONFIG.perfil.profissao)}<span aria-hidden="true"></span>${esc(CONFIG.contato.usuario)}</p>`;
+      <p class="editorial-lead">${esc(sb.texto)}</p>`;
 
     // Foto recortada em pedaços (3 colunas x 4 linhas), cada um levemente torto, como colagem de papel.
     // Ao passar o mouse, os pedaços se encaixam e a foto se monta.
@@ -1947,7 +1937,7 @@
     const cores = ["pink", "lilas", "verde"];
     $("#sobrePostits").innerHTML = sb.postits.slice(0, 6).map((p, i) => `
       <li class="postit ${cores.includes(p.cor) ? p.cor : cores[i % 3]}" style="--g:${giroPost[i % 6]}deg;--d:${ritmo[i % 6]}s;--a:${(-i * 1.1).toFixed(1)}s">
-        <div class="folha"><small aria-hidden="true">${String(i + 1).padStart(2, "0")}</small><span>${esc(p.texto)}</span></div>
+        <div class="folha"><span>${esc(p.texto)}</span></div>
       </li>`).join("");
 
     /* ---------- 3. Destaques ---------- */
