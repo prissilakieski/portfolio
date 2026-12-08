@@ -425,8 +425,8 @@
 
     .secao.tema-claro { padding-block: clamp(52px, 6vw, 84px); }
 
-    /* Sobre mim em estilo colagem editorial: papel verde clarinho, título serifado fino,
-       foto recortada em pedaços na esquerda e post-its com as habilidades espalhados */
+    /* Sobre mim em estilo revista: papel verde clarinho, letreiro de neon, manchete grande,
+       foto recortada em pedaços na lateral e post-its de vidro com as habilidades */
     #sobre.sobre-colagem {
       --texto: #1f2419; --texto-suave: #4d5844;
       color: var(--texto);
@@ -441,89 +441,100 @@
     }
     #destaques { padding-top: clamp(36px, 4vw, 56px); }
 
-    .colagem-topo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 24px; margin-bottom: clamp(28px, 3.6vw, 48px); }
-    .colagem-canto { font-size: .66rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; line-height: 1.7; color: var(--texto-suave); padding-top: 14px; }
-    .colagem-canto.direita { text-align: right; }
-    .colagem-titulo { text-align: center; }
-    .colagem-titulo h2 {
-      /* mesma fonte e estilo do nome na capa: Anton em caixa alta, segunda palavra em lilás neon */
-      font-family: var(--titulo); font-weight: 400; text-transform: uppercase;
-      font-size: clamp(2.8rem, 6.4vw, 4.8rem); line-height: 1; letter-spacing: .01em; color: var(--texto);
+    /* ---------- Sobre mim em estilo revista (editorial tipo Vogue) ----------
+       Esquerda: cabeçalho de revista, letreiro de neon, manchete grande e um texto curto.
+       Direita: foto recortada em pedaços com post-its de vidro fosco por cima das bordas. */
+    .editorial { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: clamp(28px, 5vw, 80px); align-items: center; max-width: 1140px; margin-inline: auto; }
+    .editorial-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+    /* linha de "capa de revista": edição e seção, com fio fino */
+    .editorial-masthead {
+      display: flex; align-items: center; gap: 14px; width: 100%;
+      font-size: .64rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--texto-suave);
     }
-    .colagem-titulo h2 em { font-style: normal; color: #b347d6; text-shadow: 0 0 10px rgba(224, 123, 245, .55), 0 0 26px rgba(224, 123, 245, .35); }
-    .colagem-linha { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; color: var(--texto-suave); }
-    .colagem-linha span { font-size: .64rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
-    .colagem-linha .colagem-frase { font-family: var(--corpo); font-weight: 500; font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--texto); }
-    .colagem-linha i { width: 44px; height: 1px; background: currentColor; opacity: .5; }
+    .editorial-masthead i { flex: 1; height: 1px; background: currentColor; opacity: .35; }
+    .editorial-texto .letreiro-sobre { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+    /* manchete: Anton grande + palavra em letra cursiva roxa, mistura típica de revista */
+    .editorial-manchete {
+      font-family: var(--titulo); font-weight: 400; text-transform: uppercase; color: var(--texto);
+      font-size: clamp(2.8rem, 6vw, 5rem); line-height: .92; letter-spacing: .005em; padding-bottom: .22em;
+    }
+    .editorial-manchete .cursiva {
+      display: block; margin-top: .06em; font-family: "Sacramento", cursive; text-transform: none; letter-spacing: 0;
+      font-size: 1.12em; line-height: .9; color: #a23bbf; text-shadow: 0 0 18px rgba(224, 123, 245, .35);
+    }
+    .editorial-lead { max-width: 40ch; font-size: clamp(1rem, 1.2vw, 1.1rem); line-height: 1.65; color: var(--texto); }
+    .editorial-assinatura {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding-top: 16px; border-top: 1px solid rgba(31, 36, 25, .18); width: 100%;
+      font-size: .66rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--texto-suave);
+    }
+    .editorial-assinatura b { color: var(--texto); }
+    .editorial-assinatura span[aria-hidden] { width: 5px; height: 5px; border-radius: 50%; background: #a23bbf; }
 
-    .colagem-corpo { display: grid; grid-template-columns: clamp(230px, 25vw, 310px) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; max-width: 1080px; margin-inline: auto; }
-
-    /* foto em pedaços */
-    .mosaico { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); gap: 4px; aspect-ratio: 3 / 4; width: 100%; }
+    /* palco da foto: o mosaico fica no meio e os post-its de vidro se espalham pelas bordas */
+    .editorial-palco { position: relative; width: min(620px, 100%); justify-self: center; padding: 26px 0; }
+    .mosaico { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); gap: 5px; aspect-ratio: 3 / 4; width: 58%; margin-inline: auto; }
     .pedaco {
       position: relative; overflow: hidden; background: #fff;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, .18), 0 6px 12px -6px rgba(0, 0, 0, .25);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .18), 0 8px 16px -8px rgba(0, 0, 0, .3);
       transform: translate(var(--x), var(--y)) rotate(var(--g));
-      transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+      transition: transform .8s cubic-bezier(.2, .7, .2, 1);
     }
     .pedaco img { position: absolute; max-width: none; object-fit: cover; object-position: 50% 38%; }
-    .mosaico:hover .pedaco { transform: none; }
+    .editorial-palco:hover .pedaco { transform: none; }
     .papel { position: absolute; z-index: -1; background: #f8f8f5; box-shadow: 0 2px 6px rgba(0, 0, 0, .12); }
-    .papel.p1 { left: -16px; top: 20%; width: 24%; height: 15%; transform: rotate(-4deg); }
-    .papel.p2 { right: -18px; top: 46%; width: 26%; height: 14%; transform: rotate(3deg); }
-    .papel.p3 { left: 10%; bottom: -14px; width: 28%; height: 12%; transform: rotate(2deg); }
+    .papel.p1 { left: -14px; top: 22%; width: 24%; height: 15%; transform: rotate(-4deg); }
+    .papel.p2 { right: -16px; top: 48%; width: 26%; height: 14%; transform: rotate(3deg); }
+    .papel.p3 { left: 12%; bottom: -12px; width: 28%; height: 12%; transform: rotate(2deg); }
 
-    /* post-its */
-    .postits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 2.6vw, 36px) clamp(16px, 2.2vw, 30px); }
-    /* o post-it (li) fica preso pelo topo; a folha dentro dele levanta pela base com o vento */
+    /* post-its de vidro fosco: translúcidos, com desfoque do que está atrás, brilho na borda e um toque de cor */
+    .postits { list-style: none; margin: 0; padding: 0; }
     .postit {
-      position: relative; aspect-ratio: 1 / 1; max-width: 170px; width: 100%; justify-self: center; perspective: 520px;
-      transition: transform .4s cubic-bezier(.34, 1.4, .5, 1), opacity .9s ease;
+      position: absolute; z-index: 2; width: clamp(112px, 11vw, 140px); aspect-ratio: 1 / .86;
+      rotate: var(--g); translate: 0 0;
+      transition: rotate .5s cubic-bezier(.34, 1.4, .5, 1), scale .5s cubic-bezier(.34, 1.4, .5, 1), opacity .9s ease;
+      animation: vidro-flutua var(--d, 5s) ease-in-out var(--a, 0s) infinite;
     }
+    .postit:nth-child(1) { top: 4%; left: 0; }
+    .postit:nth-child(2) { top: 0; right: 0; }
+    .postit:nth-child(3) { top: 38%; left: -4%; }
+    .postit:nth-child(4) { top: 42%; right: -3%; }
+    .postit:nth-child(5) { bottom: 4%; left: 2%; }
+    .postit:nth-child(6) { bottom: 0; right: 3%; }
     .folha {
-      position: absolute; inset: 0; display: flex; align-items: center; padding: 20px 18px;
-      font-family: var(--corpo); font-weight: 700; font-size: clamp(.95rem, 1.25vw, 1.1rem); line-height: 1.3; color: #2a1f2e; border-radius: 8px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 14px 20px -12px rgba(0, 0, 0, .35);
-      transform-origin: 50% 0; animation: vento var(--d, 4.2s) ease-in-out var(--a, 0s) infinite;
+      position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 14px 16px;
+      border-radius: 14px; overflow: hidden;
+      background: linear-gradient(150deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .28)), var(--tinta, transparent);
+      -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+      border: 1px solid rgba(255, 255, 255, .75);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(0, 0, 0, .08), 0 18px 34px -14px rgba(40, 20, 50, .4);
+      color: #1d1822;
     }
-    .postit.pink .folha { background: linear-gradient(160deg, #ffd6f2, #ffbde8); }
-    .postit.lilas .folha { background: linear-gradient(160deg, #eedcff, #dcc0fb); }
-    .postit.verde .folha { background: linear-gradient(160deg, #e6fca8, #cff47c); }
-    .folha::after {
-      /* pontinha dobrada no canto */
-      content: ""; position: absolute; right: 0; bottom: 0; width: 18px; height: 18px;
-      background: linear-gradient(135deg, rgba(0, 0, 0, .1) 0%, rgba(255, 255, 255, .6) 50%, transparent 51%);
+    /* reflexo de luz no vidro */
+    .folha::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(115deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 38%);
     }
-    /* vento soprando por baixo: a base da folha levanta um pouco e volta, com a sombra crescendo junto */
-    @keyframes vento {
-      0%, 100% { transform: rotateX(0deg) skewX(0deg); box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 14px 20px -12px rgba(0, 0, 0, .35); }
-      35% { transform: rotateX(-18deg) skewX(-1.2deg); box-shadow: 0 2px 3px rgba(0, 0, 0, .1), 0 26px 26px -14px rgba(0, 0, 0, .32); }
-      55% { transform: rotateX(-8deg) skewX(.6deg); }
-      75% { transform: rotateX(-13deg) skewX(-.4deg); box-shadow: 0 2px 3px rgba(0, 0, 0, .1), 0 22px 24px -14px rgba(0, 0, 0, .33); }
-    }
-    .postit.revelar.visivel, .postit:not(.revelar) { transform: translateY(var(--y)) rotate(var(--g)); }
-    .postit.revelar.visivel:hover { transform: translateY(calc(var(--y) - 6px)) rotate(0deg) scale(1.05); }
-    .postit:hover .folha { animation-play-state: paused; }
-    .fita {
-      position: absolute; z-index: 2; top: -11px; left: 50%; width: 62px; height: 22px; transform: translateX(-50%) rotate(-3deg);
-      background: rgba(255, 255, 255, .6); box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
-    }
+    .postit.pink { --tinta: rgba(255, 168, 228, .22); }
+    .postit.lilas { --tinta: rgba(212, 170, 255, .26); }
+    .postit.verde { --tinta: rgba(198, 243, 107, .3); }
+    .folha small { position: relative; font-family: var(--titulo); font-size: .8rem; letter-spacing: .12em; color: #a23bbf; }
+    .folha span { position: relative; font-family: var(--corpo); font-weight: 700; font-size: clamp(.84rem, 1vw, .95rem); line-height: 1.28; }
+    .postit:hover { scale: 1.07; rotate: 0deg; z-index: 3; animation-play-state: paused; }
+    @keyframes vidro-flutua { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 
     @media (max-width: 900px) {
-      .colagem-corpo { grid-template-columns: clamp(180px, 30vw, 240px) minmax(0, 1fr); gap: 28px; }
-      .postit { max-width: 150px; }
-      .folha { font-size: .95rem; padding: 16px 14px; }
-      .postits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .editorial { grid-template-columns: 1fr; }
+      .editorial-palco { width: min(520px, 100%); }
     }
     @media (max-width: 640px) {
-      .colagem-topo { grid-template-columns: 1fr; }
-      .colagem-canto { display: none; }
-      .colagem-linha i { width: 24px; }
-      .colagem-corpo { grid-template-columns: 1fr; gap: 32px; }
-      .mosaico { width: min(230px, 70%); margin-inline: auto; }
-      .postits { gap: 20px 14px; }
-      .postit { max-width: 140px; }
-      .folha { font-size: .88rem; padding: 14px 12px; }
+      .editorial { gap: 18px; }
+      .editorial-texto { gap: 18px; }
+      /* no celular a foto fica em cima e os post-its viram uma grade de 2 colunas que sobe por cima da base da foto */
+      .editorial-palco { padding: 0; }
+      .mosaico { width: min(260px, 76%); }
+      .postits { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: -54px; padding-inline: 4px; }
+      .postit { position: relative; inset: auto !important; width: 100%; aspect-ratio: auto; min-height: 92px; }
+      .folha { position: relative; height: 100%; min-height: 92px; padding: 12px 13px; }
     }
 
     @keyframes letreiro-vintage {
@@ -1255,7 +1266,7 @@
     /* ==========================================================
        SOBRE MIM: título como letreiro de neon, igual ao "UGC" da capa
        ========================================================== */
-    .colagem-titulo h2.letreiro-sobre {
+    h2.letreiro-sobre {
       display: inline-block; font-family: var(--titulo); font-weight: 400; text-transform: uppercase;
       font-size: clamp(2rem, 4.6vw, 3.4rem); letter-spacing: .14em; line-height: 1;
       padding: .32em .5em .28em .64em; border: 3px solid #ffc4f2; border-radius: 12px;
@@ -1345,13 +1356,13 @@
     </section>
 
     <!-- 2. SOBRE MIM -->
-    <!-- Estilo colagem editorial: foto em pedaços na esquerda e post-its com as habilidades espalhados -->
+    <!-- Estilo revista: texto editorial na esquerda, foto em pedaços na lateral com post-its de vidro -->
     <section class="secao sobre-colagem" id="sobre" aria-labelledby="titulo-sobre">
-      <div class="container">
-        <div class="colagem-topo revelar" id="sobreTopo"></div>
-        <div class="colagem-corpo">
-          <div class="mosaico revelar" id="sobreMosaico"></div>
-          <ul class="postits" id="sobrePostits"></ul>
+      <div class="container editorial">
+        <div class="editorial-texto revelar" id="sobreTexto"></div>
+        <div class="editorial-palco revelar">
+          <div class="mosaico" id="sobreMosaico"></div>
+          <ul class="postits" id="sobrePostits" aria-label="O que eu entrego"></ul>
         </div>
       </div>
     </section>
@@ -1512,10 +1523,10 @@
 
       // EDITE AQUI: seção Sobre mim
       sobre: {
-        titulo: ["Sobre", "mim"],                       // a segunda palavra fica em itálico
-        frase: "Vídeo real, que vende.",                 // linha fininha embaixo do título
-        cantoEsquerdo: [],                               // deixe vazio [] para não mostrar texto no canto esquerdo
-        cantoDireito: [],                                // deixe vazio [] para não mostrar texto no canto direito
+        titulo: ["Sobre", "mim"],                       // texto do letreiro de neon
+        edicao: "Edição 2026",                           // linha de "capa de revista" no topo
+        manchete: ["Vídeo real,", "que vende."],         // primeira parte em letra grande, segunda em letra cursiva roxa
+        texto: "Crio vídeos UGC com olhar de revista e cabeça de vendas. Roteiro, luz e edição pensados para parar o scroll, valorizar o seu produto e transformar atenção em desejo de compra.",
         // Post-its com as suas habilidades (curtos, para ler rápido). "cor": "pink", "lilas" ou "verde"
         postits: [
           { texto: "Vídeos de conversão", cor: "pink" },
@@ -1900,15 +1911,14 @@
     const listaMarcasCopia = CONFIG.marcas.map((m) => itemMarca(m, true)).join("");
     $("#faixaMarcas").innerHTML = `<ul>${listaMarcas}</ul><ul aria-hidden="true">${listaMarcasCopia}</ul>`;
 
-    /* ---------- 2. Sobre (colagem editorial) ---------- */
+    /* ---------- 2. Sobre (estilo revista) ---------- */
     const sb = CONFIG.sobre;
-    $("#sobreTopo").innerHTML = `
-      <p class="colagem-canto">${(sb.cantoEsquerdo || []).map(esc).join("<br>")}</p>
-      <div class="colagem-titulo">
-        <h2 id="titulo-sobre" class="letreiro-sobre">${esc(sb.titulo[0])} ${esc(sb.titulo[1])}</h2>
-        <p class="colagem-linha"><span>UGC</span><i aria-hidden="true"></i><span class="colagem-frase">${esc(sb.frase)}</span><i aria-hidden="true"></i><span>Micro influ</span></p>
-      </div>
-      <p class="colagem-canto direita">${(sb.cantoDireito || []).map(esc).join("<br>")}</p>`;
+    $("#sobreTexto").innerHTML = `
+      <p class="editorial-masthead"><span>${esc(sb.edicao)}</span><i aria-hidden="true"></i><span>Perfil</span></p>
+      <h2 id="titulo-sobre" class="letreiro-sobre">${esc(sb.titulo[0])} ${esc(sb.titulo[1])}</h2>
+      <p class="editorial-manchete">${esc(sb.manchete[0])}<span class="cursiva">${esc(sb.manchete[1])}</span></p>
+      <p class="editorial-lead">${esc(sb.texto)}</p>
+      <p class="editorial-assinatura"><b>${esc(CONFIG.perfil.nome)}</b><span aria-hidden="true"></span>${esc(CONFIG.perfil.profissao)}<span aria-hidden="true"></span>${esc(CONFIG.contato.usuario)}</p>`;
 
     // Foto recortada em pedaços (3 colunas x 4 linhas), cada um levemente torto, como colagem de papel.
     // Ao passar o mouse, os pedaços se encaixam e a foto se monta.
@@ -1927,14 +1937,13 @@
     $("#sobreMosaico").setAttribute("aria-label", sb.alt);
     $("#sobreMosaico").innerHTML = `<span class="papel p1" aria-hidden="true"></span><span class="papel p2" aria-hidden="true"></span><span class="papel p3" aria-hidden="true"></span>${pedacos}`;
 
-    // Post-its com as habilidades, espalhados da esquerda para a direita
-    const giroPost = [-4, 3, -2, 4, -3, 2];
-    const altura = [0, 22, -8, 14, -14, 8];
-    const ritmo = [4.2, 5.1, 3.8, 4.7, 5.4, 4];       // cada post-it balança num tempo diferente
+    // Post-its de vidro com as habilidades, espalhados pelas bordas da foto (as posições ficam no CSS)
+    const giroPost = [-5, 4, 3, -4, 4, -3];
+    const ritmo = [5.2, 6.1, 4.8, 5.7, 6.4, 5];       // cada post-it flutua num tempo diferente
     const cores = ["pink", "lilas", "verde"];
-    $("#sobrePostits").innerHTML = sb.postits.map((p, i) => `
-      <li class="postit ${cores.includes(p.cor) ? p.cor : cores[i % 3]} revelar" style="--g:${giroPost[i % 6]}deg;--y:${altura[i % 6]}px;--d:${ritmo[i % 6]}s;--a:${(-i * 0.9).toFixed(1)}s;transition-delay:${i * 0.07}s">
-        ${i % 2 === 0 ? '<span class="fita" aria-hidden="true"></span>' : ""}<div class="folha"><span>${esc(p.texto)}</span></div>
+    $("#sobrePostits").innerHTML = sb.postits.slice(0, 6).map((p, i) => `
+      <li class="postit ${cores.includes(p.cor) ? p.cor : cores[i % 3]}" style="--g:${giroPost[i % 6]}deg;--d:${ritmo[i % 6]}s;--a:${(-i * 1.1).toFixed(1)}s">
+        <div class="folha"><small aria-hidden="true">${String(i + 1).padStart(2, "0")}</small><span>${esc(p.texto)}</span></div>
       </li>`).join("");
 
     /* ---------- 3. Destaques ---------- */
