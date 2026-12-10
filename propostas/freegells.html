@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Freegells Anos 2000</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Sacramento&family=Titan+One&family=Instrument+Serif:ital@0;1&family=VT323&display=swap">
+<style id="css">
+/* Layout: faixa do portfólio, faixa da marca, depois uma folha de mood board em coluna única com o carrossel em grade 4:5 */
+:root {
+  --papel: #fbf0f3;
+  --folha: #fffafc;
+  --tinta: #1c1420;
+  --tinta-suave: #5f5164;
+  --linha: rgba(28, 20, 32, .12);
+  --lima: #c6f36b;
+  --lima-escuro: #4e7a1c;
+  --lilas: #e07bf5;
+  --lilas-texto: #a23bbf;
+  --morango: #e0284f;
+  --chiclete: #ff6fb5;
+  --menta: #3fb8c9;
+  --sol: #ffc93c;
+  --data: #ff8a1f;
+  --titulo: "Anton", Impact, "Arial Narrow", sans-serif;
+  --corpo: "Archivo", system-ui, "Segoe UI", sans-serif;
+  --script: "Sacramento", cursive;
+  --doce: "Titan One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --serifa: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --digital: "VT323", "Courier New", monospace;
+  color-scheme: light;
+}
+body { background: var(--papel); color: var(--tinta); font-family: var(--corpo); font-size: 15px; line-height: 1.55; }
+.miolo { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Faixa do portfólio */
+.topo { background: rgba(20, 16, 26, .88); color: #f6f3f1; box-shadow: 0 1px 0 rgba(224, 123, 245, .3), 0 8px 30px rgba(0, 0, 0, .25); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.topo .miolo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; flex-wrap: wrap; }
+.logo { font-family: var(--titulo); font-size: 1.45rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1; color: #fff; text-decoration: none; transition: color .3s ease, text-shadow .3s ease; }
+.logo:hover, .logo:focus-visible { color: #f2a8ff; text-shadow: 0 0 10px rgba(224, 123, 245, .9), 0 0 24px rgba(224, 123, 245, .55); outline: none; }
+.assina { color: #fff; }
+.topo-dir { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.neon { font-family: var(--titulo); font-size: 1rem; letter-spacing: .22em; padding: 6px 9px 5px 12px; border: 2px solid #ffc4f2; border-radius: 6px; color: #fff2fc; background: #2a1830;
+  text-shadow: 0 0 4px #fff, 0 0 10px #f7a6f0, 0 0 22px var(--lilas); box-shadow: 0 0 6px #ffd6f5, 0 0 16px rgba(224, 123, 245, .85), inset 0 0 10px rgba(224, 123, 245, .5); }
+.assina { font-family: var(--titulo); text-transform: uppercase; font-size: 1.05rem; letter-spacing: .04em; }
+.assina span { color: #f2a8ff; }
+
+/* Faixa da marca */
+.marca { position: relative; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(255,255,255,.35) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,.25) 0 1.5px, transparent 2.5px) 0 0 / 34px 34px,
+    linear-gradient(120deg, var(--menta) 0%, #5a7ce0 34%, var(--chiclete) 68%, var(--morango) 100%); }
+.marca .miolo { position: relative; z-index: 1; padding-block: clamp(22px, 3.5vw, 34px); display: grid; gap: 8px; }
+.rabiscos { position: absolute; inset: 0; pointer-events: none; }
+.rabisco { position: absolute; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .9; filter: drop-shadow(1px 1px 0 rgba(28, 20, 32, .18)); }
+.rabisco .cheio { fill: rgba(255, 255, 255, .22); }
+@media (max-width: 720px) { .rabisco.some { display: none; } .rabisco { opacity: .55; } }
+.kicker { font-weight: 700; font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; opacity: .95; }
+.marca h1 { margin: 0; font-family: var(--doce); font-weight: 400; font-size: clamp(2.6rem, 8vw, 4.6rem); line-height: .95; letter-spacing: .01em;
+  text-shadow: 3px 3px 0 var(--sol), 6px 6px 0 rgba(28, 20, 32, .28); text-wrap: balance; }
+.marca .sub { font-size: 1.05rem; font-weight: 500; max-width: 60ch; }
+.pilula { justify-self: start; border: 1.5px solid rgba(255,255,255,.85); border-radius: 999px; padding: 5px 16px; font-size: .8rem; font-weight: 600; background: rgba(255,255,255,.12); }
+.estrela { position: absolute; font-family: var(--doce); color: var(--sol); pointer-events: none; }
+
+/* Folha */
+.folha { background: var(--folha); margin-block: clamp(20px, 4vw, 40px); border-radius: 18px; border: 1px solid var(--linha); box-shadow: 0 14px 40px rgba(160, 60, 120, .08); padding: clamp(18px, 4vw, 44px) clamp(16px, 4vw, 44px); display: grid; gap: clamp(30px, 5vw, 48px); }
+.secao { display: grid; gap: 14px; min-width: 0; }
+.rotulo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: .74rem; letter-spacing: .22em; text-transform: uppercase; color: var(--morango); }
+.rotulo::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--chiclete); box-shadow: 0 0 0 3px rgba(255, 111, 181, .25); }
+.texto { max-width: 68ch; font-size: 1.02rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { border: 1px solid var(--linha); background: #fff; border-radius: 999px; padding: 3px 13px; font-size: .82rem; font-weight: 500; }
+
+.paleta { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.cor { display: grid; gap: 6px; min-width: 0; }
+.amostra { position: relative; aspect-ratio: 5 / 3; max-width: 100%; border-radius: 10px; border: 1px solid var(--linha); overflow: hidden; }
+.amostra input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.cor-nome { font-size: .8rem; font-weight: 600; text-align: center; }
+.cor-hex { font-family: var(--digital); font-size: .95rem; color: var(--tinta-suave); text-align: center; text-transform: uppercase; }
+
+.regras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; }
+.regras li { display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+.regras li::before { content: "✦"; color: var(--chiclete); flex: none; }
+
+/* Carrossel */
+.carrossel-intro { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; }
+.carrossel-intro h2 { margin: 0; font-family: var(--titulo); font-weight: 400; text-transform: uppercase; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1; letter-spacing: .01em; }
+.carrossel-intro h2 small { display: block; font-family: var(--script); text-transform: none; font-size: .9em; color: var(--lilas-texto); letter-spacing: 0; margin-top: 4px; }
+.slides { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 22px; }
+.slide { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.quadro { position: relative; aspect-ratio: 4 / 5; max-width: 100%; border-radius: 6px; overflow: hidden; background: #2a1d24;
+  box-shadow: 0 1px 0 #fff inset, 0 10px 24px rgba(60, 20, 40, .18); }
+.quadro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vazio { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 6px; padding: 18px; color: rgba(255, 240, 246, .85);
+  background: radial-gradient(ellipse 70% 55% at 50% 42%, rgba(255, 214, 180, .55), transparent 70%), linear-gradient(160deg, #f48fb8, #9b4f86 55%, #3b2233); font-size: .8rem; }
+.vazio b { font-family: var(--doce); font-weight: 400; font-size: 1.1rem; color: #fff; }
+.contador { position: absolute; top: 10px; right: 10px; background: rgba(40, 30, 36, .6); color: #fff; font-size: .72rem; font-weight: 600; border-radius: 999px; padding: 2px 10px; }
+.selo-ia { position: absolute; top: 10px; left: 10px; background: rgba(255, 255, 255, .88); color: var(--tinta); font-size: .64rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border-radius: 999px; padding: 3px 9px; }
+body.editando .selo-ia { display: none; }
+.texto-foto { position: absolute; left: 0; right: 0; bottom: 22px; padding: 0 16px; display: grid; gap: 6px; }
+.frase2 { font-family: var(--corpo); font-weight: 600; font-size: .82rem; color: #fff; text-align: center; letter-spacing: .02em; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+.frase { font-family: var(--serifa); color: #fff; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.02; letter-spacing: -.01em; text-align: center; text-wrap: balance;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .55), 0 0 2px rgba(0, 0, 0, .4); }
+.slide h3 { margin: 0; font-family: var(--titulo); font-weight: 400; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .03em; line-height: 1.1; }
+.slide h3 span { color: var(--morango); margin-right: 6px; }
+.slide p { margin: 0; font-size: .88rem; color: var(--tinta-suave); }
+.enviar { display: none; }
+
+.legenda { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }
+.caixa { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.caixa h4 { margin: 0; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--lilas-texto); }
+.caixa div { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.rodape { text-align: center; padding-block: 8px 40px; color: var(--tinta-suave); font-size: .82rem; }
+.rodape b { font-family: var(--titulo); font-weight: 400; letter-spacing: .06em; color: var(--tinta); font-size: 1rem; }
+
+/* Barra de edição */
+.barra { position: fixed; right: max(16px, calc(env(safe-area-inset-right, 0px) + 16px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); z-index: 20; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: end; }
+.btn { font: 700 .78rem/1 var(--corpo); letter-spacing: .12em; text-transform: uppercase; border-radius: 999px; padding: 11px 18px; cursor: pointer; border: 1.5px solid var(--tinta); background: #fff; color: var(--tinta); }
+.btn.forte { background: var(--tinta); color: #fff; }
+.btn:focus-visible, [contenteditable]:focus-visible, .amostra input:focus-visible + span { outline: 3px solid var(--lilas); outline-offset: 2px; }
+.aviso { background: var(--tinta); color: #fff; border-radius: 999px; padding: 8px 14px; font-size: .8rem; }
+body.editando [data-k] { outline: 1.5px dashed rgba(162, 59, 191, .55); outline-offset: 3px; border-radius: 4px; cursor: text; }
+body.editando .frase[data-k] { outline-color: rgba(255, 255, 255, .8); }
+body.editando .enviar { display: inline-flex; position: absolute; top: 10px; left: 10px; z-index: 2; }
+.enviar label { font: 700 .68rem/1 var(--corpo); letter-spacing: .1em; text-transform: uppercase; background: #fff; color: var(--tinta); border-radius: 999px; padding: 7px 11px; cursor: pointer; }
+.enviar input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+@media (max-width: 720px) {
+  .paleta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .regras, .legenda { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+<div id="app"></div>
+<script type="application/json" id="estado">{
+"kicker": "Freegells · proposta de conteúdo UGC",
+"subtitulo": "Carrossel nostálgico anos 2000 com bala e chiclete Freegells no meio das lembranças de toda menina que viveu essa época.",
+"pilula": "Mood board e roteiro · Prissila Kieski",
+"clima": "Uma cápsula do tempo dos anos 2000: quarto de adolescente, colcha rosa, flash direto de câmera digital e as coisas que a gente guardava. A Freegells aparece do jeito que aparecia na vida real, no meio da bagunça, na mochila, na bolsinha e na mão das amigas. A ideia é parecer foto de álbum pessoal, não anúncio.",
+"tags": ["memória afetiva", "flash de 2006", "bagunça bonita", "colorido vintage", "indicação real"],
+"paleta": [
+  {"nome": "menta gelada", "hex": "#3fb8c9"},
+  {"nome": "azul tutti", "hex": "#5a7ce0"},
+  {"nome": "chiclete", "hex": "#ff6fb5"},
+  {"nome": "morango", "hex": "#e0284f"},
+  {"nome": "amarelo bala", "hex": "#ffc93c"},
+  {"nome": "colcha rosa", "hex": "#f7c6d9"}
+],
+"regras": [
+  "Flash direto de câmera compacta, com sombra dura atrás dos objetos",
+  "Foto feita de cima, como quem mostra as próprias coisas",
+  "Objetos espalhados na colcha rosa, sem organização perfeita",
+  "Freegells sempre real e usada: rolinho aberto, embalagem amassada",
+  "Cores um pouco desbotadas e leve granulação",
+  "Frase curta em serifa branca na parte de baixo"
+],
+"carrosselTitulo": "O carrossel",
+"carrosselSub": "8 lembranças, 1 bala",
+"slides": [
+  {"titulo": "A língua do P", "frase": "Se você é 30+, com certeza entende a língua do P.", "frase2": "Povopecê peenpetenpedeu?", "desc": "Capa do carrossel. Folha de caderno arrancada com um bilhetinho escrito na língua do P em caneta gel rosa, dobrado pela metade sobre a colcha. Ao lado, um rolinho de Freegells aberto e uma pulseira de miçanga.", "img": ""},
+  {"titulo": "O diário com cadeado", "frase": "A chavinha do diário sumia em dois dias.", "frase2": "O grampo de cabelo abria em dois segundos.", "desc": "Diário de capa rosa com cadeadinho dourado aberto na colcha, a chave pendurada numa fitinha. Páginas com corações, nome do crush riscado e reescrito, adesivos de glitter. Um grampo de cabelo torto ao lado e um rolinho de Freegells aberto.", "img": ""},
+  {"titulo": "O stop no meio da aula", "frase": "Quem nunca jogou stop no meio da aula viveu errado, com certeza.", "frase2": "Fruta com K? Kiwi. Stop.", "desc": "Folha de caderno com a tabela de stop feita à mão (nome, cor, fruta, animal, CEP, marca), letras riscadas no canto e pontuação somada de caneta. Duas canetas de gel, borracha com cheirinho e um chiclete Freegells como prêmio de quem ganhou a rodada.", "img": ""},
+  {"titulo": "Os segredos do caderno", "frase": "Se você reconheceu tudo, fomos adolescentes na mesma época.", "desc": "Fichário aberto com questionário de amizade, canetas de gel e uma embalagem de Freegells dobrada como marcador de página.", "img": ""},
+  {"titulo": "A coleção de CDs", "frase": "Toda menina dos anos 2000 tinha pelo menos três desses.", "desc": "CDs gravados RBD com caneta permanente, , fone com fio parede com posters de bandas da epoca", "img": ""},
+  {"titulo": "Os pingentes do celular", "frase": "Meu celular tinha mais pingente do que função.", "frase2": "E a capinha de ursinho dobrava o tamanho dele.", "desc": "Celular de flip dentro de uma capinha de pelúcia em forma de ursinho, sem personagem conhecido. Do lado, um porta-celular de tecido com alcinha, um cacho de pingentes de miçanga, strass e coraçãozinho, e um Freegells de morango no meio.", "img": ""},
+  {"titulo": "A fase vampira", "frase": "Se você não foi obcecada por Crepúsculo e nunca quis ser vampira, levanta um dedo.", "frase2": "(Ninguém levantou.)", "desc": "Livro grosso de capa escura e genérica, sem reproduzir a capa oficial, com marcador de página no meio. Pôster recortado de revista, batom vinho, base clarinha demais e um caderno com 'Time Edward ou Time Jacob?' rabiscado. Um Freegells de menta ao lado, porque vampira também tem bafo.", "img": ""},
+  {"titulo": "A Freegells ficou", "frase": "Os anos 2000 levaram o diário, o flip e o MSN. A Freegells ficou.", "frase2": "Única coisa da adolescência que não sumiu sem dar satisfação.", "desc": "Fechamento do carrossel. A mesma colcha rosa, hoje: mão adulta com unha feita abrindo um Freegells em cima do diário antigo, com o flip e os pingentes ao fundo, fora de foco. Luz de flash, clima de reencontro.", "img": ""}
+],
+"legenda": "Abri a gaveta da adolescência e olha o que eu encontrei 🩷\n\nVolta comigo pra 2006: o diário com cadeado, o stop no meio da aula, os pingentes do celular e, no meio de tudo, a Freegells que nunca faltava.\n\nArrasta até o final e me conta nos comentários: qual era o seu sabor?",
+"cta": "Qual era o seu sabor de Freegells? Comenta aqui 👇",
+"hashtags": "#anos2000 #nostalgia #adolescencia #freegells #ugc",
+"rodape": "Proposta de carrossel criada para Freegells"
+}</script>
+<script id="codigo">
+(function () {
+  var dados = JSON.parse(document.getElementById("estado").textContent);
+  var app = document.getElementById("app");
+  var editando = false, sujo = false, ns = null, assets = null, somenteLeitura = false;
+
+  /* Rabiscos anos 2000 desenhados à mão: coração, borboleta, flip, CD, margarida, laço e brilhos */
+  function svg(cls, x, y, w, rot, vb, corpo) {
+    return '<svg class="rabisco ' + cls + '" viewBox="' + vb + '" style="left:' + x + ';top:' + y + ';width:' + w + ';transform:rotate(' + rot + 'deg)">' + corpo + '</svg>';
+  }
+  var RABISCOS =
+    svg("", "62%", "14%", "64px", -12, "-26 -20 52 40", '<path class="cheio" d="M0 14 C-22 0 -18 -18 0 -8 C18 -18 22 0 0 14 Z"/><path d="M-12 -10 C-10 -13 -6 -13 -4 -11"/>') +
+    svg("", "74%", "52%", "92px", 10, "-34 -26 68 52", '<path class="cheio" d="M0 0 C-12 -22 -32 -16 -26 0 C-32 14 -12 22 0 6 C12 22 32 14 26 0 C32 -16 12 -22 0 0 Z"/><path d="M0 -10 L0 16 M0 -10 C-2 -16 -6 -20 -9 -21 M0 -10 C2 -16 6 -20 9 -21"/><circle cx="-14" cy="-4" r="3"/><circle cx="14" cy="-4" r="3"/>') +
+    svg("some", "88%", "10%", "46px", 14, "-14 -26 28 52", '<rect x="-11" y="-24" width="22" height="22" rx="5"/><rect class="cheio" x="-7" y="-20" width="14" height="12" rx="2"/><rect x="-11" y="0" width="22" height="24" rx="5"/><path d="M-6 6 h12 M-6 11 h12 M-6 16 h12 M-11 -1 h22"/>') +
+    svg("some", "86%", "58%", "70px", 0, "-22 -22 44 44", '<circle class="cheio" r="18"/><circle r="5"/><path d="M-12 -6 A13 13 0 0 1 -4 -13 M8 11 A12 12 0 0 1 2 13"/>') +
+    svg("some", "52%", "62%", "52px", 0, "-22 -22 44 44", '<g class="cheio"><ellipse rx="6" ry="13" transform="translate(0 -9)"/><ellipse rx="6" ry="13" transform="rotate(60) translate(0 -9)"/><ellipse rx="6" ry="13" transform="rotate(120) translate(0 -9)"/><ellipse rx="6" ry="13" transform="rotate(180) translate(0 -9)"/><ellipse rx="6" ry="13" transform="rotate(240) translate(0 -9)"/><ellipse rx="6" ry="13" transform="rotate(300) translate(0 -9)"/></g><circle r="5" fill="#ffc93c"/>') +
+    svg("", "92%", "80%", "48px", -8, "-26 -16 52 32", '<path class="cheio" d="M0 0 C-10 -12 -24 -12 -22 0 C-24 12 -10 12 0 0 C10 -12 24 -12 22 0 C24 12 10 12 0 0 Z"/><path d="M-3 2 L-8 14 M3 2 L8 14"/><circle r="3"/>') +
+    svg("", "70%", "6%", "26px", 0, "-12 -12 24 24", '<path d="M0 -10 L2 -2 L10 0 L2 2 L0 10 L-2 2 L-10 0 L-2 -2 Z" class="cheio"/>') +
+    svg("some", "58%", "40%", "18px", 0, "-12 -12 24 24", '<path d="M0 -10 L2 -2 L10 0 L2 2 L0 10 L-2 2 L-10 0 L-2 -2 Z"/>') +
+    svg("", "96%", "40%", "20px", 0, "-12 -12 24 24", '<path d="M0 -10 L2 -2 L10 0 L2 2 L0 10 L-2 2 L-10 0 L-2 -2 Z" class="cheio"/>') +
+    svg("some", "80%", "30%", "34px", 18, "-26 -20 52 40", '<path d="M0 14 C-22 0 -18 -18 0 -8 C18 -18 22 0 0 14 Z"/>');
+
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function campo(tag, cls, chave, valor) { var e = el(tag, cls, valor); e.dataset.k = chave; return e; }
+  function rotulo(t) { return el("div", "rotulo", t); }
+
+  function render() {
+    app.innerHTML = "";
+    var topo = el("header", "topo"), tm = el("div", "miolo");
+    var logo = el("a", "logo", "Portfólio");
+    logo.href = "https://prissilakieski.github.io/portfolio/"; logo.target = "_blank"; logo.rel = "noopener";
+    logo.setAttribute("aria-label", "Abrir o portfólio da Prissila Kieski em uma nova aba");
+    tm.append(logo);
+    var td = el("div", "topo-dir"); td.append(el("span", "neon", "UGC"));
+    var as = el("div", "assina"); as.append("Prissila "); as.append(el("span", null, "Kieski")); td.append(as);
+    tm.append(td); topo.append(tm); app.append(topo);
+
+    var marca = el("section", "marca"), mm = el("div", "miolo");
+    mm.append(campo("div", "kicker", "kicker", dados.kicker));
+    mm.append(el("h1", null, "Freegells"));
+    mm.append(campo("div", "sub", "subtitulo", dados.subtitulo));
+    mm.append(campo("div", "pilula", "pilula", dados.pilula));
+    var rab = el("div", "rabiscos"); rab.setAttribute("aria-hidden", "true"); rab.innerHTML = RABISCOS;
+    marca.append(rab, mm);
+    app.append(marca);
+
+    var wrap = el("div", "miolo"), folha = el("main", "folha");
+
+    var s1 = el("section", "secao"); s1.append(rotulo("Clima"));
+    s1.append(campo("div", "texto", "clima", dados.clima));
+    var tags = el("div", "tags");
+    dados.tags.forEach(function (t, i) { tags.append(campo("span", "tag", "tags." + i, t)); });
+    s1.append(tags); folha.append(s1);
+
+    var s2 = el("section", "secao"); s2.append(rotulo("Paleta e inspiração de cor"));
+    var pal = el("div", "paleta");
+    dados.paleta.forEach(function (c, i) {
+      var box = el("div", "cor"), am = el("div", "amostra"); am.style.background = c.hex;
+      if (editando) {
+        var inp = document.createElement("input"); inp.type = "color"; inp.value = c.hex; inp.id = "cor-" + i;
+        inp.setAttribute("aria-label", "Trocar a cor " + c.nome);
+        inp.addEventListener("input", function () { c.hex = inp.value; am.style.background = inp.value; hex.textContent = inp.value; marcar(); });
+        am.append(inp);
+      }
+      var hex = el("div", "cor-hex", c.hex);
+      box.append(am, campo("div", "cor-nome", "paleta." + i + ".nome", c.nome), hex); pal.append(box);
+    });
+    s2.append(pal); folha.append(s2);
+
+    var s3 = el("section", "secao"); s3.append(rotulo("Direção de foto"));
+    var ul = el("ul", "regras");
+    dados.regras.forEach(function (r, i) { ul.append(campo("li", null, "regras." + i, r)); });
+    s3.append(ul); folha.append(s3);
+
+    var s4 = el("section", "secao"); s4.append(rotulo("Estética do carrossel"));
+    var intro = el("div", "carrossel-intro"), h2 = el("h2");
+    h2.append(campo("span", null, "carrosselTitulo", dados.carrosselTitulo));
+    h2.append(campo("small", null, "carrosselSub", dados.carrosselSub));
+    intro.append(h2);
+    var dica = el("p", "texto", "Direção das imagens: cada slide é uma lembrança diferente, gerada por IA com cara de foto real de 2006. Formato 4:5, com a frase em serifa branca.");
+    dica.style.margin = "0"; dica.style.color = "var(--tinta-suave)"; dica.style.fontSize = ".88rem"; dica.style.maxWidth = "46ch";
+    intro.append(dica); s4.append(intro);
+
+    var grade = el("div", "slides"), total = dados.slides.length;
+    dados.slides.forEach(function (s, i) {
+      var card = el("article", "slide"), q = el("div", "quadro");
+      if (s.img) { var im = document.createElement("img"); im.src = "/_blob/" + s.img; im.alt = "Foto do slide " + (i + 1) + ": " + s.titulo; q.append(im); }
+      else { var v = el("div", "vazio"); v.append(el("b", null, "Imagem " + (i + 1)), el("span", null, "direção gerada por IA")); q.append(v); }
+      q.append(el("span", "selo-ia", "Gerada por IA"));
+      q.append(el("span", "contador", (i + 1) + "/" + total));
+      var tf = el("div", "texto-foto");
+      tf.append(campo("div", "frase", "slides." + i + ".frase", s.frase));
+      if (s.frase2 != null) tf.append(campo("div", "frase2", "slides." + i + ".frase2", s.frase2));
+      q.append(tf);
+      if (editando && assets) {
+        var env = el("div", "enviar"), lb = el("label", null, s.img ? "Trocar foto" : "Enviar foto"), f = document.createElement("input");
+        f.type = "file"; f.accept = "image/*"; f.id = "foto-" + i; lb.htmlFor = f.id;
+        f.addEventListener("change", function () { if (f.files[0]) enviarFoto(i, f.files[0], lb); });
+        env.append(lb, f); q.append(env);
+      }
+      var h3 = el("h3"); h3.append(el("span", null, String(i + 1).padStart(2, "0")));
+      h3.append(campo("span", null, "slides." + i + ".titulo", s.titulo)); h3.lastChild.style.color = "inherit";
+      card.append(q, h3, campo("p", null, "slides." + i + ".desc", s.desc)); grade.append(card);
+    });
+    s4.append(grade); folha.append(s4);
+
+    var s5 = el("section", "secao"); s5.append(rotulo("Legenda do post"));
+    var lg = el("div", "legenda"), c1 = el("div", "caixa"), c2 = el("div", "caixa");
+    c1.append(el("h4", null, "Legenda"), campo("div", null, "legenda", dados.legenda));
+    c2.append(el("h4", null, "Chamada"), campo("div", null, "cta", dados.cta), el("h4", null, "Hashtags"), campo("div", null, "hashtags", dados.hashtags));
+    lg.append(c1, c2); s5.append(lg); folha.append(s5);
+
+    wrap.append(folha);
+    var rod = el("footer", "rodape"); rod.append(el("b", null, "PRISSILA KIESKI · UGC"), el("br"), campo("span", null, "rodape", dados.rodape));
+    wrap.append(rod); app.append(wrap);
+
+    if (editando) app.querySelectorAll("[data-k]").forEach(function (e) {
+      e.contentEditable = "plaintext-only";
+      if (e.contentEditable !== "plaintext-only") e.contentEditable = "true";
+      e.spellcheck = true;
+      e.addEventListener("input", function () { gravar(e); marcar(); });
+    });
+    barra();
+  }
+
+  function gravar(e) {
+    var partes = e.dataset.k.split("."), alvo = dados;
+    for (var i = 0; i < partes.length - 1; i++) alvo = alvo[partes[i]];
+    alvo[partes[partes.length - 1]] = e.innerText.replace(/\n$/, "");
+  }
+  function marcar() { if (!sujo) { sujo = true; barra(); } }
+
+  function enviarFoto(i, arquivo, lb) {
+    lb.textContent = "Enviando…";
+    assets.upload(arquivo).then(function (r) {
+      dados.slides[i].img = r.id; sujo = true; render();
+    }).catch(function (e) { lb.textContent = e && e.code === "too_large" ? "Foto grande demais" : "Não enviou, tente outra"; });
+  }
+
+  var msg = "";
+  function barra() {
+    var b = document.getElementById("barra"); if (b) b.remove();
+    if (!ns || somenteLeitura) return;
+    b = el("div", "barra"); b.id = "barra";
+    if (msg) b.append(el("span", "aviso", msg));
+    if (!editando) {
+      var be = el("button", "btn forte", "Editar"); be.type = "button";
+      be.addEventListener("click", function () { editando = true; msg = ""; render(); }); b.append(be);
+    } else {
+      var bc = el("button", "btn", "Cancelar"); bc.type = "button";
+      bc.addEventListener("click", function () { location.reload(); });
+      var bs = el("button", "btn forte", sujo ? "Salvar" : "Salvo"); bs.type = "button"; bs.disabled = !sujo;
+      bs.addEventListener("click", salvar); b.append(bc, bs);
+    }
+    document.body.append(b);
+    document.body.classList.toggle("editando", editando);
+  }
+
+  function documento() {
+    var reset = document.head.querySelector("style");
+    var json = JSON.stringify(dados, null, 1).replace(/</g, "\\u003c");
+    var fontes = document.querySelector('link[rel="stylesheet"]').outerHTML;
+    return "<!doctype html><html><head><meta charset=utf8><meta name=viewport content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><style>" +
+      (reset ? reset.textContent : "") + "</style></head><body>" +
+      "<title>" + document.title + "</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" + fontes + "\n" +
+      "<style id=\"css\">" + document.getElementById("css").textContent + "</style>\n<div id=\"app\"></div>\n" +
+      "<script type=\"application/json\" id=\"estado\">" + json + "<\/script>\n" +
+      "<script id=\"codigo\">" + document.getElementById("codigo").textContent + "<\/script>\n</body></html>";
+  }
+
+  function salvar() {
+    msg = "Salvando…"; barra();
+    ns.publish(documento()).then(function () { sujo = false; msg = "Salvo"; editando = false; render(); })
+      .catch(function (e) {
+        var c = e && e.code;
+        if (c === "not_writer" || c === "not_granted") { somenteLeitura = true; editando = false; render(); }
+        else if (c === "conflict") { msg = "Outra versão foi salva antes. A página vai recarregar."; barra(); }
+        else { msg = "Não salvou. Tente de novo em instantes."; barra(); }
+      });
+  }
+
+  render();
+  if (window.claude && window.claude.use) {
+    window.claude.use("artifact").then(function (a) { ns = a; barra(); }).catch(function () {});
+    window.claude.use("assets").then(function (a) { assets = a; if (editando) render(); }).catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
