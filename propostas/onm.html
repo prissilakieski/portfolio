@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>O Novo Mercado UGC</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap">
+<style id="css">
+/* Layout: barra do portfólio, faixa escura da marca com brilho rosa de LED, folha clara com clima, paleta, gravação e roteiro em cartões de cena */
+:root {
+  --fundo: #f7f7f7;
+  --folha: #ffffff;
+  --tinta: #1b1b1b;
+  --tinta-suave: #5c5d61;
+  --linha: rgba(27, 27, 27, .1);
+  --preto: #07080a;
+  --rosa: #f40051;
+  --rosa-vivo: #ff2066;
+  --rosa-claro: #ffaac6;
+  --rosa-fundo: #fff0f5;
+  --lima: #cdfd05;
+  --titulo: "Anton", Impact, "Arial Narrow", sans-serif;
+  --corpo: "Archivo", system-ui, "Segoe UI", sans-serif;
+  --serifa: "DM Serif Display", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--fundo); color: var(--tinta); font-family: var(--corpo); font-size: 16px; line-height: 1.55; overflow-x: clip; }
+.miolo { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Barra do portfólio */
+.topo { background: rgba(20, 16, 26, .92); color: #f6f3f1; box-shadow: 0 1px 0 rgba(224, 123, 245, .3); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.topo .miolo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; flex-wrap: wrap; }
+.logo { font-family: var(--titulo); font-size: 1.45rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1; color: #fff; text-decoration: none; transition: color .3s ease, text-shadow .3s ease; }
+.logo:hover, .logo:focus-visible { color: #f2a8ff; text-shadow: 0 0 10px rgba(224, 123, 245, .9), 0 0 24px rgba(224, 123, 245, .55); outline: none; }
+.topo-dir { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.neon { font-family: var(--titulo); font-size: 1rem; letter-spacing: .22em; padding: 6px 9px 5px 12px; border: 2px solid #ffc4f2; border-radius: 6px; color: #fff2fc; background: #2a1830;
+  text-shadow: 0 0 4px #fff, 0 0 10px #f7a6f0, 0 0 22px #e07bf5; box-shadow: 0 0 6px #ffd6f5, 0 0 16px rgba(224, 123, 245, .85), inset 0 0 10px rgba(224, 123, 245, .5); }
+.assina { font-family: var(--titulo); text-transform: uppercase; font-size: 1.05rem; letter-spacing: .04em; color: #fff; }
+.assina span { color: #f2a8ff; }
+a.assina { text-decoration: none; transition: color .3s ease, text-shadow .3s ease; }
+a.assina:hover, a.assina:focus-visible { color: #f2a8ff; text-shadow: 0 0 10px rgba(224, 123, 245, .9), 0 0 24px rgba(224, 123, 245, .55); outline: none; }
+
+/* Faixa da marca */
+.marca { color: #fff; text-align: center;
+  background: radial-gradient(ellipse 60% 90% at 50% 120%, rgba(244, 0, 81, .55), transparent 70%), radial-gradient(ellipse 40% 60% at 90% -10%, rgba(255, 32, 102, .35), transparent 70%), var(--preto); }
+.marca .miolo { padding-block: clamp(28px, 5vw, 48px); display: grid; gap: 10px; justify-items: center; }
+.kicker { font-weight: 700; font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: var(--rosa-claro); }
+.marca h1 { margin: 0; font-family: var(--serifa); font-weight: 400; font-size: clamp(2.6rem, 8vw, 4.4rem); line-height: 1.02; text-wrap: balance; }
+.marca .sub { font-size: 1rem; color: rgba(255, 255, 255, .85); max-width: 56ch; }
+.pilula { border: 1.5px solid rgba(255, 255, 255, .7); border-radius: 999px; padding: 5px 16px; font-size: .82rem; font-weight: 600; }
+
+/* Folha */
+.folha { background: var(--folha); margin-block: clamp(20px, 4vw, 36px); border-radius: 18px; border: 1px solid var(--linha); box-shadow: 0 14px 40px rgba(7, 8, 10, .06); padding: clamp(18px, 4vw, 40px) clamp(16px, 4vw, 40px); display: grid; gap: clamp(30px, 5vw, 44px); }
+.secao { display: grid; gap: 14px; min-width: 0; }
+.rotulo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; color: var(--rosa); }
+.rotulo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rosa); box-shadow: 0 0 10px var(--rosa-vivo); }
+.texto { max-width: 68ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { border: 1px solid var(--linha); background: var(--fundo); border-radius: 999px; padding: 3px 13px; font-size: .84rem; font-weight: 500; }
+
+.paleta { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.cor { display: grid; gap: 6px; min-width: 0; }
+.amostra { position: relative; aspect-ratio: 5 / 3; max-width: 100%; border-radius: 10px; border: 1px solid var(--linha); overflow: hidden; }
+.amostra input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.cor-nome { font-size: .8rem; font-weight: 600; text-align: center; }
+.cor-hex { font-size: .76rem; color: var(--tinta-suave); text-align: center; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+
+/* Gravação */
+.fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.foto { display: grid; gap: 8px; min-width: 0; }
+.quadro { position: relative; aspect-ratio: 4 / 5; max-width: 100%; border-radius: 12px; overflow: hidden; background: var(--preto); }
+.quadro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vazio { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 4px; padding: 18px; color: rgba(255, 255, 255, .8); font-size: .84rem;
+  background: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(244, 0, 81, .7), transparent 70%), linear-gradient(180deg, #2a0a17, var(--preto) 70%); }
+.vazio b { font-family: var(--serifa); font-weight: 400; font-size: 1.3rem; color: #fff; }
+.etiqueta { position: absolute; left: 10px; bottom: 10px; background: rgba(7, 8, 10, .75); color: #fff; font-size: .76rem; font-weight: 600; border-radius: 999px; padding: 4px 11px; }
+.estilo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; }
+.estilo li { display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+.estilo li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--rosa); transform: translateY(-1px); }
+
+/* Roteiro */
+.cenas { display: grid; gap: 14px; }
+.cena { border: 1px solid var(--linha); border-left: 4px solid var(--rosa); border-radius: 12px; background: var(--fundo); padding: 16px 18px; display: grid; gap: 8px; min-width: 0; }
+.cena-topo { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.num { font-family: var(--serifa); font-size: 1.9rem; line-height: 1; color: var(--rosa); }
+.cena h3 { margin: 0; font-size: 1.12rem; font-weight: 800; }
+.tempo { font-size: .78rem; font-weight: 700; color: var(--tinta-suave); background: #fff; border: 1px solid var(--linha); border-radius: 999px; padding: 1px 9px; font-variant-numeric: tabular-nums; }
+.tela { justify-self: start; background: var(--preto); color: #fff; font-size: .86rem; font-weight: 600; border-radius: 8px; padding: 7px 12px; max-width: 100%; }
+.tela::before { content: "Texto na tela: "; color: var(--lima); font-weight: 700; }
+.direcao { color: var(--tinta-suave); font-size: .93rem; }
+.fala { background: var(--rosa-fundo); border-radius: 10px; padding: 12px 16px; font-family: var(--serifa); font-size: 1.12rem; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.rodape { text-align: center; padding-block: 8px 40px; color: var(--tinta-suave); font-size: .84rem; }
+.rodape b { font-family: var(--titulo); font-weight: 400; letter-spacing: .06em; color: var(--tinta); font-size: 1rem; }
+
+/* Edição */
+.barra { position: fixed; right: max(16px, calc(env(safe-area-inset-right, 0px) + 16px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); z-index: 20; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: end; }
+.btn { font: 700 .78rem/1 var(--corpo); letter-spacing: .12em; text-transform: uppercase; border-radius: 999px; padding: 13px 18px; cursor: pointer; border: 1.5px solid var(--tinta); background: #fff; color: var(--tinta); }
+.btn.forte { background: var(--tinta); color: #fff; }
+.btn:focus-visible, [contenteditable]:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }
+.aviso { background: var(--tinta); color: #fff; border-radius: 999px; padding: 8px 14px; font-size: .82rem; }
+body.editando [data-k] { outline: 1.5px dashed rgba(244, 0, 81, .5); outline-offset: 3px; border-radius: 4px; cursor: text; }
+.enviar { display: none; }
+body.editando .enviar { display: inline-flex; position: absolute; top: 10px; left: 10px; z-index: 2; }
+.enviar label { font: 700 .7rem/1 var(--corpo); letter-spacing: .1em; text-transform: uppercase; background: #fff; color: var(--tinta); border-radius: 999px; padding: 9px 12px; cursor: pointer; }
+.enviar input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+@media (max-width: 720px) {
+  .paleta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .estilo { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 460px) { .fotos { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<div id="app"></div>
+<script type="application/json" id="estado">{
+ "kicker": "O Novo Mercado · UGC",
+ "titulo": "O Novo Mercado",
+ "subtitulo": "10 anos · assinatura anual · preço do dia 1 até dia 23, às 23h59",
+ "pilula": "Mood board e roteiro · Prissila Kieski",
+ "clima": "Conversa direta, olho no olho, com cara de conselho de quem já chegou lá. Escritório, notebook aberto: a ideia é parecer indicação real de quem usa a escola para trabalhar.",
+ "tags": [
+  "olho no olho",
+  "edição dinamica",
+  "tom de conselho",
+  "versão com e sem legenda",
+  "indicação "
+ ],
+ "paleta": [
+  {
+   "nome": "preto ",
+   "hex": "#07080a"
+  },
+  {
+   "nome": "grafite",
+   "hex": "#1b1b1b"
+  },
+  {
+   "nome": "rosa ",
+   "hex": "#f40051"
+  },
+  {
+   "nome": "rosa vivo",
+   "hex": "#ff2066"
+  },
+  {
+   "nome": "rosa claro",
+   "hex": "#ffaac6"
+  },
+  {
+   "nome": "lima ",
+   "hex": "#cdfd05"
+  }
+ ],
+ "cenario": "Eu gravo no meu escritório, sentada à mesa, com o notebook aberto no site. iluminação com as cores da marca",
+ "fotos": [
+  {
+   "rotulo": "eu · escritório com LED rosa",
+   "img": "debe5e358be91de8c3da119e8261ffdd"
+  },
+  {
+   "rotulo": "enquadramento da gravação",
+   "img": "416123412ca78e1550e015313ae35152"
+  }
+ ],
+ "estilo": [
+  "Vídeo vertical 9:16, câmera fixa na altura dos olhos",
+  "LED rosa  no fundo, luz frontal suave no rosto",
+  "Cortes secos a cada frase, alternando close e plano médio",
+  "Mostrando brevemente o site do onm",
+  " legenda automática, com os textos-chave na tela",
+  "Tom de conversa, sem cara de anúncio"
+ ],
+ "roteiroTitulo": "Roteiro · cena a cena (60s)",
+ "cenas": [
+  {
+   "titulo": "Gancho",
+   "tempo": "0–6s",
+   "tela": "esse vídeo não tem legenda, não tem hashtag… então fica aqui e presta atenção",
+   "direcao": "Plano em close, olhando pra câmera. O texto aparece na tela enquanto abro com o gancho:",
+   "fala": "Você vai viver da internet. Presta atenção: você vai viver da internet."
+  },
+  {
+   "titulo": "Quebra de crença",
+   "tempo": "6–16s",
+   "tela": "",
+   "direcao": " Corte seco pra um plano mais aberto.",
+   "fala": "E eu não tô falando isso porque você é bom. Talento você até tem. Mas talento sem estudo dura pouco, e aí você acha que \"internet não é pra você\"."
+  },
+  {
+   "titulo": "A minha virada",
+   "tempo": "16–26s",
+   "tela": "",
+   "direcao": "Eu mostro o celular rolando vídeos salvos e jogo ele de lado na mesa. Depois aparece o notebook aberto. No \"como quem toma água\", eu tomo um gole da caneca, bem tranquila.",
+   "fala": "Quando eu entendi isso, parei de ver e salvar mil vídeos aleatórios, assinei o ONM e hoje fecho contrato de 5 dígitos como quem toma água."
+  },
+  {
+   "titulo": "Apresentação",
+   "tempo": "26–36s",
+   "tela": "social media · tráfego · vendas · IA",
+   "direcao": "Viro o notebook pra câmera e as quatro áreas aparecem na tela, uma de cada vez.",
+   "fala": "Não sabe o que é, né?! O Novo Mercado tá fazendo 10 anos, e com uma assinatura só você tem a escola inteira: social media, tráfego, vendas, IA."
+  },
+  {
+   "titulo": "Bússola e Omnia",
+   "tempo": "36–45s",
+   "tela": "",
+   "direcao": "Gravação de tela mostrando a Omnia respondendo uma pergunta, com a minha voz por cima. Eu volto pra câmera no \"dia a dia\".",
+   "fala": "E você não fica perdido: a Bússola mostra por onde começar, e a Omnia, a IA da escola, te ajuda a aplicar no dia a dia."
+  },
+  {
+   "titulo": "Oferta",
+   "tempo": "45–52s",
+   "tela": "12x de 49,90 · preço congelado",
+   "direcao": "Close. O preço aparece grande na tela, em rosa.",
+   "fala": "E é o preço do dia 1: um ano por 12 de 49,90, congelado enquanto sua assinatura estiver ativa."
+  },
+  {
+   "titulo": "Urgência e chamada",
+   "tempo": "52–60s",
+   "tela": "só até dia 23, às 23h59",
+   "direcao": "Eu aponto pra baixo, pro link. fecho o notebook. Fim seco, sem despedida.",
+   "fala": "Mas é só até dia 23, às 23h59. Comece 2027 dentro d'O Novo Mercado. Literalmente. Confia em mim."
+  }
+ ],
+ "rodape": "Roteiro criado para O Novo Mercado"
+}</script>
+<script id="codigo">
+(function () {
+  var dados = JSON.parse(document.getElementById("estado").textContent);
+  var app = document.getElementById("app");
+  var editando = false, sujo = false, ns = null, assets = null, somenteLeitura = false, msg = "";
+
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function campo(tag, cls, chave, valor) { var e = el(tag, cls, valor); e.dataset.k = chave; return e; }
+  function rotulo(t) { return el("div", "rotulo", t); }
+
+  function render() {
+    app.innerHTML = "";
+    var topo = el("header", "topo"), tm = el("div", "miolo");
+    var logo = el("a", "logo", "Portfólio");
+    logo.href = "https://prissilakieski.github.io/portfolio/"; logo.target = "_blank"; logo.rel = "noopener";
+    logo.setAttribute("aria-label", "Abrir o portfólio da Prissila Kieski em uma nova aba");
+    var td = el("div", "topo-dir"), as = el("a", "assina");
+    as.href = "https://www.instagram.com/prissila.kieski"; as.target = "_blank"; as.rel = "noopener";
+    as.setAttribute("aria-label", "Abrir o Instagram da Prissila Kieski em uma nova aba");
+    as.append("Prissila "); as.append(el("span", null, "Kieski"));
+    td.append(el("span", "neon", "UGC"), as); tm.append(logo, td); topo.append(tm); app.append(topo);
+
+    var marca = el("section", "marca"), mm = el("div", "miolo");
+    mm.append(campo("div", "kicker", "kicker", dados.kicker), campo("h1", null, "titulo", dados.titulo),
+      campo("div", "sub", "subtitulo", dados.subtitulo), campo("div", "pilula", "pilula", dados.pilula));
+    marca.append(mm); app.append(marca);
+
+    var wrap = el("div", "miolo"), folha = el("main", "folha");
+
+    var s1 = el("section", "secao"); s1.append(rotulo("Clima"), campo("div", "texto", "clima", dados.clima));
+    var tags = el("div", "tags");
+    dados.tags.forEach(function (t, i) { tags.append(campo("span", "tag", "tags." + i, t)); });
+    s1.append(tags); folha.append(s1);
+
+    var s2 = el("section", "secao"); s2.append(rotulo("Paleta"));
+    var pal = el("div", "paleta");
+    dados.paleta.forEach(function (c, i) {
+      var box = el("div", "cor"), am = el("div", "amostra"), hex = el("div", "cor-hex", c.hex);
+      am.style.background = c.hex;
+      if (editando) {
+        var inp = document.createElement("input"); inp.type = "color"; inp.value = c.hex; inp.id = "cor-" + i;
+        inp.setAttribute("aria-label", "Trocar a cor " + c.nome);
+        inp.addEventListener("input", function () { c.hex = inp.value; am.style.background = inp.value; hex.textContent = inp.value; marcar(); });
+        am.append(inp);
+      }
+      box.append(am, campo("div", "cor-nome", "paleta." + i + ".nome", c.nome), hex); pal.append(box);
+    });
+    s2.append(pal); folha.append(s2);
+
+    var s3 = el("section", "secao"); s3.append(rotulo("Cenário e estilo de gravação"), campo("div", "texto", "cenario", dados.cenario));
+    var fotos = el("div", "fotos");
+    dados.fotos.forEach(function (f, i) {
+      var box = el("div", "foto"), q = el("div", "quadro");
+      if (f.img) { var im = document.createElement("img"); im.src = "onm/" + f.img + ".jpg"; im.alt = f.rotulo; q.append(im); }
+      else { var v = el("div", "vazio"); v.append(el("b", null, "Foto " + (i + 1)), el("span", null, "estilo de gravação")); q.append(v); }
+      q.append(campo("span", "etiqueta", "fotos." + i + ".rotulo", f.rotulo));
+      if (editando && assets) {
+        var env = el("div", "enviar"), lb = el("label", null, f.img ? "Trocar foto" : "Enviar foto"), inp = document.createElement("input");
+        inp.type = "file"; inp.accept = "image/*"; inp.id = "foto-" + i; lb.htmlFor = inp.id;
+        inp.addEventListener("change", function () { if (inp.files[0]) enviarFoto(i, inp.files[0], lb); });
+        env.append(lb, inp); q.append(env);
+      }
+      box.append(q); fotos.append(box);
+    });
+    var ul = el("ul", "estilo");
+    dados.estilo.forEach(function (r, i) { ul.append(campo("li", null, "estilo." + i, r)); });
+    s3.append(fotos, ul); folha.append(s3);
+
+    var s4 = el("section", "secao"); s4.append(campo("div", "rotulo", "roteiroTitulo", dados.roteiroTitulo));
+    var cenas = el("div", "cenas");
+    dados.cenas.forEach(function (c, i) {
+      var card = el("article", "cena"), ct = el("div", "cena-topo");
+      ct.append(el("span", "num", String(i + 1).padStart(2, "0")), campo("h3", null, "cenas." + i + ".titulo", c.titulo), campo("span", "tempo", "cenas." + i + ".tempo", c.tempo));
+      card.append(ct);
+      if (c.tela || editando) card.append(campo("div", "tela", "cenas." + i + ".tela", c.tela));
+      card.append(campo("div", "direcao", "cenas." + i + ".direcao", c.direcao), campo("div", "fala", "cenas." + i + ".fala", "“" + c.fala + "”"));
+      cenas.append(card);
+    });
+    s4.append(cenas); folha.append(s4);
+
+    wrap.append(folha);
+    var rod = el("footer", "rodape"); rod.append(el("b", null, "PRISSILA KIESKI · UGC"), el("br"), campo("span", null, "rodape", dados.rodape));
+    wrap.append(rod); app.append(wrap);
+
+    if (editando) app.querySelectorAll("[data-k]").forEach(function (e) {
+      e.contentEditable = "plaintext-only";
+      if (e.contentEditable !== "plaintext-only") e.contentEditable = "true";
+      e.addEventListener("input", function () { gravar(e); marcar(); });
+    });
+    barra();
+  }
+
+  function gravar(e) {
+    var partes = e.dataset.k.split("."), alvo = dados, v = e.innerText.replace(/\n$/, "");
+    for (var i = 0; i < partes.length - 1; i++) alvo = alvo[partes[i]];
+    if (partes[partes.length - 1] === "fala") v = v.replace(/^\s*[“"]/, "").replace(/[”"]\s*$/, "");
+    alvo[partes[partes.length - 1]] = v;
+  }
+  function marcar() { if (!sujo) { sujo = true; barra(); } }
+
+  function enviarFoto(i, arquivo, lb) {
+    lb.textContent = "Enviando…";
+    assets.upload(arquivo).then(function (r) { dados.fotos[i].img = r.id; sujo = true; render(); })
+      .catch(function (e) { lb.textContent = e && e.code === "too_large" ? "Foto grande demais" : "Não enviou, tente outra"; });
+  }
+
+  function barra() {
+    var b = document.getElementById("barra"); if (b) b.remove();
+    document.body.classList.toggle("editando", editando);
+    if (!ns || somenteLeitura) return;
+    b = el("div", "barra"); b.id = "barra";
+    if (msg) b.append(el("span", "aviso", msg));
+    if (!editando) {
+      var be = el("button", "btn forte", "Editar"); be.type = "button";
+      be.addEventListener("click", function () { editando = true; msg = ""; render(); }); b.append(be);
+    } else {
+      var bc = el("button", "btn", "Cancelar"); bc.type = "button";
+      bc.addEventListener("click", function () { location.reload(); });
+      var bs = el("button", "btn forte", sujo ? "Salvar" : "Salvo"); bs.type = "button"; bs.disabled = !sujo;
+      bs.addEventListener("click", salvar); b.append(bc, bs);
+    }
+    document.body.append(b);
+  }
+
+  function documento() {
+    var reset = document.head.querySelector("style");
+    var json = JSON.stringify(dados, null, 1).replace(/</g, "\\u003c");
+    var busca = document.querySelector('meta[name="claude:search"]');
+    var fontes = document.querySelector('link[rel="stylesheet"]').outerHTML;
+    return "<!doctype html><html><head><meta charset=utf8><meta name=viewport content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><style>" +
+      (reset ? reset.textContent : "") + "</style></head><body>" +
+      "<title>" + document.title + "</title>\n" + (busca ? busca.outerHTML + "\n" : "") +
+      "<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" + fontes + "\n" +
+      "<style id=\"css\">" + document.getElementById("css").textContent + "</style>\n<div id=\"app\"></div>\n" +
+      "<script type=\"application/json\" id=\"estado\">" + json + "<\/script>\n" +
+      "<script id=\"codigo\">" + document.getElementById("codigo").textContent + "<\/script>\n</body></html>";
+  }
+
+  function salvar() {
+    msg = "Salvando…"; barra();
+    ns.publish(documento()).then(function () { sujo = false; msg = "Salvo"; editando = false; render(); })
+      .catch(function (e) {
+        var c = e && e.code;
+        if (c === "not_writer" || c === "not_granted") { somenteLeitura = true; editando = false; render(); }
+        else if (c === "conflict") { msg = "Outra versão foi salva antes. A página vai recarregar."; barra(); }
+        else { msg = "Não salvou. Tente de novo em instantes."; barra(); }
+      });
+  }
+
+  render();
+  if (window.claude && window.claude.use) {
+    window.claude.use("artifact").then(function (a) { ns = a; barra(); }).catch(function () {});
+    window.claude.use("assets").then(function (a) { assets = a; if (editando) render(); }).catch(function () {});
+  }
+})();
+</script>
+</body></html>
